@@ -1,5 +1,6 @@
 "use client";
 
+import SkyChart from "../../components/SkyChart";
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { 
@@ -101,6 +102,7 @@ interface CandidateProfile {
   model_tier: ModelTier;
   health: HealthBreakdown;
   catalog_checks?: CatalogChecks;
+  planet_type?: { type_label: string | null; size_label: string | null; thermal_label: string | null; teq_kelvin: number | null; radius_source: string | null };
   scientific_interest?: { novelty: number | null; reason: string | null; n_reference?: number };
 }
 
@@ -972,6 +974,13 @@ export default function CandidateDetailPage() {
               Archive status: {planet.disposition === 'CP' ? 'CONFIRMED' : planet.disposition === 'FP' ? 'FALSE POSITIVE' : 'CANDIDATE'}
             </span>
 
+            {profile.planet_type?.type_label && (
+              <span className="cand-chip bg-surface-2 text-ink border-border"
+                title={`Conventional type if it is a planet: radius class by size, thermal class by zero-albedo equilibrium temperature${profile.planet_type.teq_kelvin ? ` (${profile.planet_type.teq_kelvin} K)` : ""}. Radius from ${profile.planet_type.radius_source === "derived_from_gaia_radius" ? "the Gaia stellar radius" : "the TOI table"}.`}>
+                Type: {profile.planet_type.type_label}
+              </span>
+            )}
+
             <span className="cand-chip bg-accent/10 text-accent border-accent/30"
               title="The model grade is an optional second opinion trained on human dispositions; it does not decide whether to observe.">
               Model second opinion: {priorityFlag.toLowerCase().replace('model score', 'score')}
@@ -1520,6 +1529,8 @@ export default function CandidateDetailPage() {
                 </p>
               </div>
             )}
+
+            <SkyChart toiId={planet.toi_id} label={planet.pl_name} />
 
             {/* Curation Telemetry Card (B3 & B8) */}
             <div className="surface-card p-5 flex flex-col gap-4">

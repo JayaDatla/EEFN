@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import ExoplanetCandidate, HostStar, MLPrediction
 from app.science.interest import candidate_novelty
+from app.science.planet_types import classify_candidate
 from app.science.flags import CORE_FLAGS, compute_flags, compute_informational_flags, flag_values
 
 # (column, unit, description) -- VOTable FIELD metadata a real client (TOPCAT, Aladin)
@@ -49,6 +50,8 @@ _COLUMNS = [
     ("flag_radius_outlier", None, "TOI and Gaia stellar radius differ by more than 30 percent (1/0/-1)"),
     ("checks_flagged", None, "Number of the five core checks flagged (-1 if the host star is unknown)"),
     ("checks_checkable", None, "Number of the five core checks that could run"),
+    ("size_class", None, "Conventional size class: earth_size, super_earth, neptune_size, jupiter_size, very_large, not_planet_sized (empty = unknown)"),
+    ("thermal_class", None, "Conventional thermal class from zero-albedo equilibrium temperature: cool, warm, hot (empty = unknown)"),
     ("interest_novelty", None, "Observational novelty vs confirmed transiting planets, 0-1 (NaN = cannot compute); not a planet probability"),
     ("info_giant_planet_ambiguity", None, "Derived radius above ~8 Earth radii with no mass measured (1/0/-1); informational"),
 ]
@@ -111,6 +114,9 @@ def build_candidates_table(
             data[col].append(_tri(flags.get(key)))
         data["checks_flagged"].append(sum(1 for k in CORE_FLAGS if flags.get(k) is True) if host is not None else -1)
         data["checks_checkable"].append(sum(1 for k in CORE_FLAGS if flags.get(k) is not None) if host is not None else 0)
+        _pt = classify_candidate(cand, host)
+        data["size_class"].append(_pt["size_class"] or "")
+        data["thermal_class"].append(_pt["thermal_class"] or "")
         _nov = candidate_novelty(cand, host)["novelty"] if host is not None else None
         data["interest_novelty"].append(float("nan") if _nov is None else _nov)
         data["info_giant_planet_ambiguity"].append(

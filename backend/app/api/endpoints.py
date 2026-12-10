@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import asc, desc
 from typing import List, Dict, Any, Optional
@@ -19,6 +20,8 @@ from app.audit import build_candidate_profile
 from app.science.tiers import compute_model_tier
 from app.science.flags import CORE_FLAGS, compute_flags
 from app.science.interest import candidate_novelty
+from app.science import sky as sky_service
+from app.science.planet_types import classify_candidate, definitions as planet_type_definitions
 from app.science.observability import compute_observability, compute_observability_batch, TargetSpec
 from app.export import build_candidates_csv_bytes, build_candidates_votable_bytes
 from app.resolve import resolve_identifier
@@ -65,6 +68,10 @@ class PlanetResponse(BaseModel):
     checks_checkable: Optional[int] = None
     # Observational novelty vs confirmed transiting planets (0-1, None = cannot compute). Separate axis; not a rank.
     interest_novelty: Optional[float] = None
+    # Conventional planet type (size x thermal class); describes what it would be if a planet.
+    size_class: Optional[str] = None
+    thermal_class: Optional[str] = None
+    type_label: Optional[str] = None
 
     class Config:
         from_attributes = True
@@ -127,6 +134,7 @@ class CandidateProfileResponse(BaseModel):
     data_quality: Dict[str, Any] = {}
     catalog_checks: Dict[str, Any] = {}
     scientific_interest: Dict[str, Any] = {}
+    planet_type: Dict[str, Any] = {}
 
 _CANDIDATE_SORT_FIELDS = {
     "toi_id": ExoplanetCandidate.toi_id,
@@ -157,6 +165,8 @@ def get_candidates(
     disposition: Optional[str] = None,
     health_grade: Optional[str] = None,
     min_prob: Optional[float] = None,
+    size_class: Optional[str] = Query(None, description="e.g. super_earth, neptune_size, jupiter_size"),
+    thermal_class: Optional[str] = Query(None, pattern="^(cool|warm|hot)$"),
     sort_by: str = Query("toi_id"),
     sort_dir: str = Query("asc", pattern="^(asc|desc)$"),
     limit: int = Query(50, ge=1, le=500),
@@ -189,12 +199,21 @@ def get_candidates(
         # threshold, so this behaves like an inner join for that case.
         query = query.filter(MLPrediction.evidence_consistency_score >= min_prob)
 
-    response.headers["X-Total-Count"] = str(query.count())
-
-    if sort_by in _PY_SORTS:
-        # Whole matching set is read and sorted here: fine at this database's size (hundreds of rows);
-        # would need a stored column at the full ~7,000-row catalog scale. Unknown sorts last either way.
-        every = query.all()
+    type_filter = bool(size_class or thermal_class)
+    if sort_by in _PY_SORTS or type_filter:
+        # Whole matching set is read, filtered and sorted here: fine at this database's size (hundreds of
+        # rows); would need stored columns at the full ~7,000-row catalog scale. Unknown sorts last.
+        if sort_by in _PY_SORTS:
+            every = query.all()
+        else:
+            sort_col = _CANDIDATE_SORT_FIELDS[sort_by]
+            every = query.order_by((desc if sort_dir == "desc" else asc)(sort_col)).all()
+        if type_filter:
+            def _keep(r):
+                ct = classify_candidate(r[0], r[2])
+                return ((not size_class or ct["size_class"] == size_class)
+                        and (not thermal_class or ct["thermal_class"] == thermal_class))
+            every = [r for r in every if _keep(r)]
 
         def _py_key(r):
             if sort_by == _CHECKS_SORT:
@@ -207,9 +226,12 @@ def get_candidates(
                 return (v is None, (-(v or 0), tb) if sort_dir == "desc" else ((v or 0), -tb))
             return (v is None, -(v or 0) if sort_dir == "desc" else (v or 0))
 
-        every.sort(key=_py_key)
+        if sort_by in _PY_SORTS:
+            every.sort(key=_py_key)
+        response.headers["X-Total-Count"] = str(len(every))
         rows = every[offset:offset + limit]
     else:
+        response.headers["X-Total-Count"] = str(query.count())
         sort_col = _CANDIDATE_SORT_FIELDS[sort_by]
         order_fn = desc if sort_dir == "desc" else asc
         rows = query.order_by(order_fn(sort_col)).offset(offset).limit(limit).all()
@@ -217,6 +239,7 @@ def get_candidates(
     results = []
     for c, pred, host in rows:
         flagged, checkable = _core_check_counts(c, host)
+        ptype = classify_candidate(c, host)
         tier_result = compute_model_tier(
             c, host, has_real_light_curve=False,
             has_real_centroid=c.centroid_is_real,
@@ -245,6 +268,7 @@ def get_candidates(
             checks_flagged=flagged,
             checks_checkable=checkable,
             interest_novelty=candidate_novelty(c, host)["novelty"] if host is not None else None,
+            size_class=ptype["size_class"], thermal_class=ptype["thermal_class"], type_label=ptype["type_label"],
         ))
     return results
 
@@ -522,6 +546,129 @@ def get_changes(
     ]
 
 
+@router.get("/planet_types")
+def get_planet_types(db: Session = Depends(get_db)):
+    """Definitions and live counts of the conventional planet types (app/science/planet_types.py).
+    Rule-based grouping, not machine-learning clustering."""
+    import collections
+    rows = db.query(ExoplanetCandidate, HostStar).outerjoin(HostStar, HostStar.id == ExoplanetCandidate.host_id).all()
+    counts = collections.Counter()
+    by_size = collections.Counter()
+    unknown = 0
+    for cand, host in rows:
+        ct = classify_candidate(cand, host)
+        if ct["size_class"] is None:
+            unknown += 1
+            continue
+        by_size[ct["size_class"]] += 1
+        counts[(ct["size_class"], ct["thermal_class"])] += 1
+    return {
+        "definitions": planet_type_definitions(),
+        "n_candidates": len(rows), "n_without_radius": unknown,
+        "by_size_class": dict(by_size),
+        "by_type": [{"size_class": s, "thermal_class": th, "count": n} for (s, th), n in sorted(counts.items(), key=lambda x: -x[1])],
+    }
+
+
+@router.get("/population")
+def get_population(db: Session = Depends(get_db)):
+    """Points for the population map: every candidate with a radius and period, plus the confirmed transiting
+    planets (the reference table the novelty score uses) as background. Large but cacheable."""
+    import pandas as pd
+    from app.science.interest import REFERENCE_CSV
+    rows = db.query(ExoplanetCandidate, HostStar).outerjoin(HostStar, HostStar.id == ExoplanetCandidate.host_id).all()
+    cands = []
+    for cand, host in rows:
+        ct = classify_candidate(cand, host)
+        if ct["radius_earth"] is None or cand.orbper is None:
+            continue
+        cands.append({"toi_id": cand.toi_id, "pl_name": cand.pl_name, "radius": round(ct["radius_earth"], 3),
+                      "period": round(cand.orbper, 4), "disposition": cand.disposition,
+                      "size_class": ct["size_class"], "thermal_class": ct["thermal_class"],
+                      "type_label": ct["type_label"]})
+    reference = []
+    if os.path.exists(REFERENCE_CSV):
+        ref = pd.read_csv(REFERENCE_CSV)
+        reference = [[round(float(r), 3), round(float(p), 4)] for r, p in zip(ref["pl_rade"], ref["pl_orbper"])]
+    return {"candidates": cands, "reference_confirmed": reference,
+            "reference_note": "Confirmed transiting planets, NASA Exoplanet Archive PSCompPars (observed, detection-biased).",
+            "definitions": planet_type_definitions()}
+
+
+def _candidate_and_host(db: Session, toi_id: float):
+    cand = db.query(ExoplanetCandidate).filter(ExoplanetCandidate.toi_id == toi_id).first()
+    if cand is None:
+        raise HTTPException(status_code=404, detail=f"TOI {toi_id} not found")
+    host = db.query(HostStar).filter(HostStar.id == cand.host_id).first()
+    if cand.tic_id is None or host is None or host.ra is None or host.dec is None:
+        raise HTTPException(status_code=404, detail="no TIC ID or host coordinates for this candidate")
+    return cand, host
+
+
+@router.get("/candidates/{toi_id}/sky")
+def get_candidate_sky(toi_id: float, db: Session = Depends(get_db)):
+    """What sky images and Gaia neighbours are cached for this target. No network access: a missing image is
+    reported as 'not downloaded yet', never generated."""
+    cand, host = _candidate_and_host(db, toi_id)
+    return sky_service.sky_info(cand.tic_id, host.ra, host.dec)
+
+
+@router.post("/candidates/{toi_id}/sky/fetch")
+def fetch_candidate_sky(toi_id: float, db: Session = Depends(get_db), _auth: None = Depends(require_api_key)):
+    """Download this target's cutouts and Gaia neighbours (CDS hips2fits, ESA Gaia archive) into the cache.
+    Blocking, roughly 10-20 s. Only for targets in the database, so it cannot be used as an open proxy."""
+    cand, host = _candidate_and_host(db, toi_id)
+    result = sky_service.fetch_all(cand.tic_id, host.ra, host.dec, retries=1)
+    return {"fetch": result, "sky": sky_service.sky_info(cand.tic_id, host.ra, host.dec)}
+
+
+@router.get("/sky/grid")
+def get_sky_grid(db: Session = Depends(get_db)):
+    """One row per candidate for the Sky Atlas grid: position, size and type, check counts, and which survey image
+    is the newest cached one (reads the cache only). `image_url` is None when nothing is downloaded yet."""
+    rows = (db.query(ExoplanetCandidate, HostStar).outerjoin(HostStar, HostStar.id == ExoplanetCandidate.host_id)
+            .order_by(ExoplanetCandidate.toi_id).all())
+    items = []
+    for cand, host in rows:
+        ptype = classify_candidate(cand, host)
+        flagged, checkable = _core_check_counts(cand, host)
+        latest = sky_service.latest_survey(cand.tic_id) if cand.tic_id is not None else None
+        items.append({
+            "toi_id": cand.toi_id, "pl_name": cand.pl_name, "tic_id": cand.tic_id,
+            "ra": host.ra if host is not None else None, "dec": host.dec if host is not None else None,
+            "disposition": cand.disposition, "radius": ptype["radius_earth"], "period": cand.orbper,
+            "size_class": ptype["size_class"], "thermal_class": ptype["thermal_class"], "type_label": ptype["type_label"],
+            "checks_flagged": flagged, "checks_checkable": checkable,
+            "health_grade": cand.health_grade,
+            "survey": latest, "survey_label": sky_service.SURVEYS[latest]["short"] if latest else None,
+            "image_url": f"/api/v1/sky/{cand.tic_id}/{latest}.jpg" if latest else None,
+        })
+    return {"items": items, "n": len(items), "with_image": sum(1 for i in items if i["image_url"]),
+            "fov_arcmin": sky_service.FOV_ARCMIN, "tess_pixel_arcsec": sky_service.TESS_PIXEL_ARCSEC}
+
+
+@router.get("/sky/coverage")
+def get_sky_coverage(db: Session = Depends(get_db)):
+    """For EVERY candidate: has it an image, which survey is the newest, which ones are missing or still being
+    searched. Reads the cache only."""
+    hosts = {h.id: h for h in db.query(HostStar).all()}
+    rows = []
+    for cand in db.query(ExoplanetCandidate).order_by(ExoplanetCandidate.toi_id).all():
+        h = hosts.get(cand.host_id)
+        rows.append((cand.toi_id, cand.tic_id, h.dec if h is not None and h.dec is not None else 0.0))
+    return sky_service.coverage_report(rows)
+
+
+@router.get("/sky/{tic_id}/{survey}.jpg")
+def get_sky_image(tic_id: int, survey: str):
+    if survey not in sky_service.SURVEYS:
+        raise HTTPException(status_code=404, detail="unknown survey")
+    path = sky_service.image_path(tic_id, survey)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail="image not downloaded yet")
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
+
+
 @router.get("/catalog_changes")
 def get_catalog_changes(
     since: Optional[datetime] = Query(None, description="Only changes strictly after this UTC timestamp"),
@@ -557,6 +704,7 @@ def get_candidate_detail(toi_id: float, db: Session = Depends(get_db)):
         data_quality=profile.get("data_quality", {}),
         catalog_checks=profile.get("catalog_checks", {}),
         scientific_interest=profile.get("scientific_interest", {}),
+        planet_type=profile.get("planet_type", {}),
     )
 
 class PipelineRunResponse(BaseModel):

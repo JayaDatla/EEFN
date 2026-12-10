@@ -29,7 +29,33 @@ whether that evidence overlaps with what EEFN uses.
 | **Robovetter** (Coughlin et al., Kepler pipeline) | Rule-based diagnostic tests on Kepler TCEs: odd-even depth mismatch, secondary eclipse test, centroid offset test, etc. | Binary disposition (PC/FP) + which specific test(s) failed | Built specifically for Kepler; not actively used for TESS in its original form (TESS uses SPOC/QLP + human TFOP review instead) |
 | **AstroNet / AstroNet-Vetting** (Shallue & Vanderburg 2018; Yu et al. 2019 TESS variant) | CNN over folded global+local light-curve views | Binary/multi-class transit classification probability | Established; methodologically the closest thing to EEFN's own DL branch (see below) |
 | **ExoMiner** (Valizadegan et al. 2022, NASA Ames) | Ensemble CNN over multiple diagnostic branches: global/local light-curve views, secondary eclipse, odd-even, centroid, difference-image | Per-branch + fused classification probability | Currently among the most capable automated vetters; used by NASA to vet/confirm large batches of new TESS candidates |
+| **LATTE** (Eisner et al., JOSS 2020; `tessLATTE`) | Per-target diagnostics from the TESS data: light curve with momentum dumps, background and scattered light, pixel-level and centroid views, light curves of nearby stars | Plots in a report for a human to read; no score | Used for Planet Hunters TESS vetting; any TESS target with a TIC ID |
+| **DAVE** (Kostov et al. 2019) | Rule-based light-curve and centroid tests (odd/even, secondary eclipse, centroid) | Pass/fail per test | Built for K2, adapted to TESS; often run before TRICERATOPS |
+| **exovetter** (STScI) | One package combining Robovetter, DAVE and LEO-Vetter algorithms; flux- and pixel-level | Per-test metrics against thresholds | Open source, mission-agnostic; a 2026 paper proposes TESS thresholds |
+| **LEO-Vetter** (2025) | Fully automated Robovetter-style flux- and pixel-level vetting for TESS | Pass/fail | Reported 91% completeness, 97% reliability on simulated data (authors' figures) |
+| **Astronet-Triage** (v2) | Neural-network classifier over light-curve views for TESS | Classification probability | One paper calls it the only other public TESS-specific vetting tool besides LEO-Vetter |
 | **EEFN** (this project) | TOI-table values, TOI-vs-Gaia DR3 disagreement (Teff, radius, distance), Gaia RUWE, 2MASS / Pan-STARRS colours, a stellar-density/duration check; plus a gradient-boosted vetter over physics features of the real light curve (odd/even, secondary eclipse, shape, implied radius) and a real-TPF centroid check | Evidence-consistency score (a TOI-table disposition prior), light-curve class probabilities (calibration checked on Kepler only), centroid offset | Early. Tabular score: AUC 0.927 star-grouped, ~0.85 time-forward, cross-catalog features add ~+0.007 AUC over TOI columns. Vetter: 83% Kepler CV, 76% (n=50, 95% CI ~0.63-0.86) agreement with TFOP labels on TESS |
+
+## Added 2026-12: signal-level packages (LATTE, DAVE, exovetter, LEO-Vetter) and why a catalog pre-screen exists
+
+These packages ask a different question from EEFN. They use the TESS pixel and flux data to ask whether a
+signal is real and on the target (scattered light, momentum dumps, background, centroid shift, nearby stars,
+odd/even depth). EEFN uses catalog values to ask whether the host star's record is consistent. EEFN does no
+pixel-level vetting, and its centroid measurement exists for only 5 candidates, so on the signal itself these
+tools are far stronger. Details were taken from each tool's package page or paper, not from running it
+(LATTE's feature list is from its PyPI description and varies between versions; check its repository).
+We found no published tool that does the catalog-side check, which is weak evidence because the search was
+not exhaustive. VESPA, EDI-Vetter and TPFPlotter were not reviewed.
+
+Why a catalog pre-screen could still help a person who uses these tools: running them is costly per target
+(downloading pixel data, generating and reading a report, or running a Bayesian calculation many times), while
+the catalog checks need only values that are already public. A reader choosing which TOIs deserve that effort
+can first see which ones have an inconsistent host-star record (a high RUWE, a radius that cannot be a planet,
+a stellar density that does not match). This is a hypothesis about time saved, not a result: it has not been
+measured (see `time_saved_study.md`), and some of these checks are already part of standard vetting.
+
+A practical link between the two: LATTE reads a plain list of TIC IDs, so a list exported from EEFN could be
+fed to it. That is not built yet.
 
 ## Where EEFN's evidence overlaps with these tools, and where it doesn't
 

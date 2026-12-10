@@ -36,6 +36,14 @@ radial-velocity mass would. It does not imply a brown dwarf is more likely.
 period and host-star mass are among confirmed transiting planets. It is not a planet probability and not a
 recommendation.
 
+**Planet types and sky view.** Candidates are grouped by conventional size and temperature classes
+(Earth-size to very large; cool, warm, hot), with filters in the queue and a Planet Types page that plots them
+against confirmed planets. These are definitions, not predictions: a type is what a candidate would be if it
+is a planet. Each candidate page also shows a finder chart from the newest survey that covers it
+(Legacy Surveys, SkyMapper, DECaPS or Pan-STARRS, with DSS2 as a fallback), with the target highlighted, the
+Gaia neighbours and the 21 arcsec TESS pixel scale. Images are downloaded and cached locally
+(`python backend/validation/scripts/fetch_sky_images.py`); they are not stored in the repository.
+
 **Export and change tracking.** `GET /api/v1/candidates/export?format=csv` (or VOTable) returns every
 candidate with the check values and flags, so you can apply your own cuts. The Changes page lists catalog
 value changes between ingestions and separates real catalog updates from cross-match changes.
@@ -136,11 +144,23 @@ any remaining code change. Plans for getting that feedback and measuring time sa
 [`docs/exofop_review_protocol.md`](docs/exofop_review_protocol.md) (protocols; none has been run). Open items: ingest SPOC DV centroid offsets, key the cross-match on Gaia ID,
 add a Gaia DR4 adapter, and compare against published TRICERATOPS/ExoMiner values.
 
+## ML work plan
+
+The step-by-step plan for the ML vetting model, with strict boundaries for whoever implements it, is in
+[`.scratch/ml-vetting/spec.md`](.scratch/ml-vetting/spec.md) (one ticket file per step).
+
 ## Acknowledgements
 
 Biel Escolà-Rodrigo reviewed the project and suggested the giant planet / brown dwarf ambiguity note,
 a separate scientific-interest measure, a check of transit-duration effects, and the caution about
 calibrating flags on confirmed planets. Errors remain ours.
+
+## Image and data credits
+
+Sky images, served by CDS hips2fits: DESI Legacy Surveys DR10 (DESI Legacy Imaging Surveys collaboration),
+SkyMapper DR4 (Australian National University), DECaPS2 (DECam Plane Survey collaboration), Pan-STARRS1 (PS1
+Science Consortium) and DSS2 (STScI/NASA). Check each survey's own acknowledgement text before publishing.
+Gaia DR3: ESA/Gaia/DPAC, via the ESA Gaia archive. Confirmed planets: NASA Exoplanet Archive.
 
 ## Contributing and license
 

@@ -8,12 +8,14 @@ import {
   BarChart3,
   Bell,
   Bot,
+  Compass,
   Database,
   GitCompare,
   GitFork,
   HelpCircle,
   ListChecks,
   Orbit,
+  ScatterChart,
   SearchCheck,
   TableProperties,
 } from "lucide-react";
@@ -36,6 +38,8 @@ const navigationGroups = [
       { href: "/fusion", label: "Evidence Explorer", icon: SearchCheck },
       { href: "/compare", label: "Catalog Cross Reference", icon: TableProperties },
       { href: "/graph", label: "Evidence Graph", icon: GitFork },
+      { href: "/population", label: "Planet Types", icon: ScatterChart },
+      { href: "/sky", label: "Sky Atlas", icon: Compass },
     ],
   },
   {

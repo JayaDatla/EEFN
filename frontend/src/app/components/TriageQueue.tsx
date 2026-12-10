@@ -24,6 +24,7 @@ type Candidate = {
   checks_flagged?: number | null;
   checks_checkable?: number | null;
   interest_novelty?: number | null;
+  type_label?: string | null;
 };
 
 type ObservabilityInfo = {
@@ -71,6 +72,8 @@ export default function TriageQueue() {
   const [sortBy, setSortBy] = useState("toi_id");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [dispositionFilter, setDispositionFilter] = useState("");
+  const [sizeFilter, setSizeFilter] = useState("");
+  const [thermalFilter, setThermalFilter] = useState("");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,6 +101,8 @@ export default function TriageQueue() {
         sort_dir: sortDir,
       });
       if (dispositionFilter) params.set("disposition", dispositionFilter);
+      if (sizeFilter) params.set("size_class", sizeFilter);
+      if (thermalFilter) params.set("thermal_class", thermalFilter);
       const r = await fetch(apiUrl(`/api/v1/candidates?${params.toString()}`));
       if (!r.ok) throw new Error(`Backend returned ${r.status}`);
       const d = await r.json();
@@ -119,7 +124,7 @@ export default function TriageQueue() {
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [offset, sortBy, sortDir, dispositionFilter]);
+  }, [offset, sortBy, sortDir, dispositionFilter, sizeFilter, thermalFilter]);
 
   const loadObservability = async () => {
     const lat = parseFloat(obsLat);
@@ -375,6 +380,31 @@ export default function TriageQueue() {
               <option value="FP">FP</option>
               <option value="APC">APC</option>
             </select>
+            <select
+              aria-label="Filter by planet size class"
+              value={sizeFilter}
+              onChange={e => { setSizeFilter(e.target.value); setOffset(0); }}
+              className="rounded-md border border-border bg-surface-2 px-2 py-1.5 text-xs text-ink"
+            >
+              <option value="">All sizes</option>
+              <option value="earth_size">Earth-size (&lt; 1.25 R⊕)</option>
+              <option value="super_earth">Super-Earth (1.25–2)</option>
+              <option value="neptune_size">Neptune-size (2–6)</option>
+              <option value="jupiter_size">Jupiter-size (6–15)</option>
+              <option value="very_large">Very large (15–22)</option>
+              <option value="not_planet_sized">Not planet-sized (&gt; 22)</option>
+            </select>
+            <select
+              aria-label="Filter by thermal class"
+              value={thermalFilter}
+              onChange={e => { setThermalFilter(e.target.value); setOffset(0); }}
+              className="rounded-md border border-border bg-surface-2 px-2 py-1.5 text-xs text-ink"
+            >
+              <option value="">All temperatures</option>
+              <option value="cool">Cool (&lt; 500 K)</option>
+              <option value="warm">Warm (500–1000 K)</option>
+              <option value="hot">Hot (&gt; 1000 K)</option>
+            </select>
             <span className="font-mono text-2xs text-muted">
               {totalCount != null ? `${totalCount.toLocaleString()} TOTAL` : "-- TOTAL"}
             </span>
@@ -437,7 +467,7 @@ export default function TriageQueue() {
                   ) : (
                     <>
                       <span className="data-value text-muted">{Number(c.orbper).toFixed(3)} d</span>
-                      <span className="data-value text-muted">{Number(c.rade).toFixed(2)} R⊕</span>
+                      <span className="data-value text-muted" title={c.type_label ?? undefined}>{Number(c.rade).toFixed(2)} R⊕{c.type_label ? <span className="mt-1 block text-2xs font-normal">{c.type_label}</span> : null}</span>
                       <span className="data-value text-muted" title="Rule-based catalog checks flagged / checks that could run (no model)">
                         {c.checks_flagged == null || !c.checks_checkable ? "n/a" : `${c.checks_flagged} / ${c.checks_checkable} flagged`}
                       </span>
