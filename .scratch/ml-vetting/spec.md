@@ -107,7 +107,7 @@ TOIs: 76% agreement, AUC 0.81. Cross-catalog features add only +0.007 AUC over t
 time-forward. **Any new model must beat these under the same splits, with a confidence interval that excludes zero.**
 
 **Contamination source data (already collected)**: for the 512 live stars, `backend/data/sky_cache/<tic>/neighbours.json`
-(gitignored; regenerate with `python backend/validation/scripts/fetch_sky_images.py`, about 35 minutes, 40 MB).
+(committed to the repository, about 41 MB; refresh with `python backend/validation/scripts/fetch_sky_images.py`, about 35 minutes).
 Written by `backend/app/science/sky.py::fetch_neighbours`. Fields: `sources[]` with `source_id, ra, dec, g, parallax,
 pmra, pmdec, sep_arcsec, is_target`; `target_source_id` (None if no Gaia source within 3 arcsec); `radius_arcsec`
 150; only G < 19; epoch J2016.0. **These cover the 512 live stars, not the 2,524 labelled stars**: ticket 03

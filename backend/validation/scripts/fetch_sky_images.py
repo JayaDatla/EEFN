@@ -2,7 +2,7 @@
 Download sky finder-chart data for every target in the database: the NEWEST covering cutout (Legacy Surveys DR10,
 SkyMapper, DECaPS or Pan-STARRS1) plus DSS2 as an all-sky fallback (CDS hips2fits)
 and Gaia DR3 neighbours (G < 19) within 150 arcsec (ESA Gaia archive). Resumable (skips what is cached) and polite
-(a few workers, retries, a pause between requests). Files go to backend/data/sky_cache/ (gitignored).
+(a few workers, retries, a pause between requests). Files go to backend/data/sky_cache/ (the set is committed to the repository).
 
     python validation/scripts/fetch_sky_images.py [--workers 3] [--limit N] [--tic 123456789] [--check]
 

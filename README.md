@@ -42,7 +42,8 @@ against confirmed planets. These are definitions, not predictions: a type is wha
 is a planet. Each candidate page also shows a finder chart from the newest survey that covers it
 (Legacy Surveys, SkyMapper, DECaPS or Pan-STARRS, with DSS2 as a fallback), with the target highlighted, the
 Gaia neighbours and the 21 arcsec TESS pixel scale. Images are downloaded and cached locally
-(`python backend/validation/scripts/fetch_sky_images.py`); they are not stored in the repository.
+(`python backend/validation/scripts/fetch_sky_images.py`, about 35 minutes) and the current set is committed under
+`backend/data/sky_cache/` (about 41 MB: every candidate has an image) so a fresh clone shows them without downloading.
 
 **Export and change tracking.** `GET /api/v1/candidates/export?format=csv` (or VOTable) returns every
 candidate with the check values and flags, so you can apply your own cuts. The Changes page lists catalog
