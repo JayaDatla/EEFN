@@ -1,6 +1,6 @@
 # 05 Scale up the Kepler training set
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 01
 Gate: HUMAN APPROVAL (large download, size to be estimated first)
@@ -26,7 +26,40 @@ Counts reported; at least 1,000 labelled KOIs or a written explanation why not; 
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+[`fetch_kepler_large.py`](../../../backend/validation/ml/fetch_kepler_large.py)
+reuses the existing class predicates and the shared light-curve feature builder.
+It freezes the eligible NASA catalogue and KIC order, downloads each selected
+star's public MAST long-cadence products once, and keeps quality-filtered
+PDCSAP measurements as stitched BKJD curves. It reads FITS products in memory
+and checkpoints the stitched curve for each star, so a repeat can reuse
+completed stars. The output retains the KOI identifiers, KIC groups and original
+dispositions. Missing optional photometry stays missing.
+
+The five initial KICs were part of the seeded batch and verified end to end.
+The full catalogue yields 1,396 eligible KOIs for the first 1,200 KICs, with
+221 catalogue durations below two hours before the light-curve checks.
+
+All **1,200 selected stars** yielded local curves. The independent audit
+verified **1,380 usable KOIs on 1,184 distinct stars**, exceeding the
+1,000-KOI requirement. Ten KOIs were rejected by the shared feature builder
+and six lacked a measurable transit-core depth.
+
+| Class | Under 2 h | 2–4 h | Over 4 h | Total |
+|---|---:|---:|---:|---:|
+| Planet Transit | 81 | 222 | 235 | 538 |
+| Eclipsing Binary | 108 | 232 | 285 | 625 |
+| Not Transit-Like | 31 | 43 | 143 | 217 |
+| **Total** | **220** | **497** | **663** | **1,380** |
+
+Acquisition used 18,720 archived FITS products totalling 8,086,628,160 bytes.
+The stitched curve cache occupies 1,132,308,128 bytes. The
+[`training set`](../../../backend/data/ml/kepler_large/kepler_large_training_set.npz)
+and [`metadata`](../../../backend/data/ml/kepler_large/kepler_large_metadata.json)
+are gitignored local files. The NPZ's SHA-256 is
+`edcede3635fb0d37b13a19945ddbe71832d3b96242f63971ce6245ed01bebcc3`.
+The audit reconciled every array row with the catalogue, checked finite depths
+and folded views, and verified the cadence arrays and archive manifest for
+every cached star. All 35 offline vetting tests passed on Python 3.13.
 
 ## Comments
 
@@ -70,4 +103,11 @@ Counts reported; at least 1,000 labelled KOIs or a written explanation why not; 
   KOIs on one star share one download.
 - Download approval is pending. The estimates use catalogue and object
   metadata only. No light curves were downloaded or fitted.
+- APPROVED by Gubs2709 2026-12-11 (requester approval in chat for the initial batch).
+- Batch plan fixed before download. Sample 1,200 distinct KIC IDs from the
+  eligible catalogue using seed 42, keep all eligible KOIs for those stars,
+  and use the next IDs from the same order up to 1,500 only if needed.
+  Count a KOI as usable when the existing feature builder returns finite
+  folded views and can measure a finite transit depth. This checks coverage
+  in the transit core without requiring the depth to be positive.
 
