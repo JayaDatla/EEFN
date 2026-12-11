@@ -76,3 +76,35 @@ descriptive comparison of Kepler benchmarks. The new batch has no cross-matched
 required to consider a CNN. The shipped vetter remains in use and v2 is a
 candidate for the later TESS evaluation.
 [Experiment report](../../backend/app/ml/vet/lc_branch_v2_report.json)
+
+## Ticket 08 — TESS light-curve transfer and fine-tuning
+
+TOI-only had the highest ROC-AUC in every frozen protocol, both overall and
+for transits under two hours. Each comparison uses identical covered rows
+within a protocol. For time-forward training, the selected product had to be
+observed and publicly released by the cutoff.
+
+| Protocol | Test TOIs | TOI-only | Kepler transfer | TESS-only | Kepler then TESS |
+|---|---:|---:|---:|---:|---:|
+| Grouped CV | 2,268 | 0.9143 | 0.7371 | 0.8439 | 0.8297 |
+| Train through 2020 | 887 | 0.7858 | 0.6980 | 0.6756 | 0.7069 |
+| Train through 2021 | 390 | 0.8404 | 0.6404 | 0.6854 | 0.6931 |
+| Train through 2022 | 150 | 0.8492 | 0.5869 | 0.6318 | 0.6393 |
+
+Grouped TESS-only AUC was 0.0704 below TOI-only, with a paired 95% interval
+of [−0.0878, −0.0533]. For the 660 grouped TOIs under two hours, TESS-only
+reached 0.7936 versus 0.9275 for TOI-only, a difference of −0.1339
+[−0.1673, −0.0992]. Both other Branch A models scored lower in that bin.
+
+On the matched cohort, native two-minute TESS-only features changed grouped
+AUC by −0.0164 [−0.0274, −0.0063] overall and −0.0024 [−0.0220, +0.0172]
+under two hours. Every short-duration time-forward interval for the cadence
+comparison included zero. In grouped CV the direct Kepler transfer had ECE
+0.2273 and Brier 0.2730, compared with 0.0347 and 0.1599 for TESS-only.
+No calibration fit was performed.
+
+Coverage differed by disposition and creation year. Sector choice and
+ephemerides were selected retrospectively, and TFOP dispositions may use the
+same light curves. The report includes duration and observed-transit
+breakdowns, the paired TIC bootstrap intervals, and the cohort exclusions.
+[TESS experiment report](../../backend/app/ml/vet/lc_branch_tess_report.json) · [Coverage report](../../backend/app/ml/vet/tess_lc_coverage.json)
