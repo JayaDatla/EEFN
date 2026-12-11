@@ -1,0 +1,32 @@
+{
+  "dataset_sha256": "fc5b3bd81fc01694c639a882069e2273e4f63cc77f03fd7a3ae86db0db16fe21",
+  "tap_source": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "search_radius_arcsec": 180,
+  "gaia_g_limit_exclusive": 19,
+  "n_labelled_stars": 2524,
+  "n_with_neighbours": 2524,
+  "n_with_target_match": 2507,
+  "coverage_fraction": 1.0,
+  "counts": {
+    "identity_verified": 2520,
+    "downloaded_files": 2122,
+    "downloaded_with_target_match": 2120,
+    "downloaded_agree_with_verified_id": 2120,
+    "downloaded_json_bytes": 65357118,
+    "live_files": 402,
+    "live_with_target_match": 387,
+    "live_agree_with_verified_id": 387,
+    "identity_no_csv_evidence": 4
+  },
+  "missing_tic_ids": [],
+  "downloaded_without_target_match": [
+    68035558,
+    262457587
+  ],
+  "tic_ids_without_verified_id": [
+    68035558,
+    258777134,
+    262457587,
+    374908020
+  ]
+}

@@ -1,6 +1,6 @@
 # 03 Download Gaia neighbours for the labelled stars
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 01
 Gate: HUMAN APPROVAL (about 60 MB, about 2,000 queries to the ESA Gaia archive)
@@ -28,7 +28,38 @@ Coverage report shows at least 95% of the labelled stars with a neighbour file; 
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+The downloader uses the ESA Gaia Archive's
+[`gaiadr3.gaia_source`](https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html)
+table for both steps. For identity recovery it queries integer IDs near each
+rounded CSV value. It accepts a unique archive row consistent with the CSV's
+G magnitude, parallax where present, and sky position, then keeps the archive's
+full integer ID as a string. This recovered 2,520 IDs. All 387 identifiable
+target IDs already present in the labelled overlap agreed exactly with that
+lookup. Four labelled stars have insufficient CSV evidence for identity
+recovery, including two in the download set.
+
+Run `backend/validation/ml/fetch_neighbours_labelled.py --ids-only --workers 4`
+first to reproduce the identity checkpoint. Run it again with `--workers 4` to
+fetch the missing fields, or with `--coverage-only` to inspect saved files
+without network access. Neighbour requests bundle independent cones with
+`UNION ALL` and save each completed field atomically. New files retain the full
+180 arcsec search radius (150 arcsec plus the specified margin). A source is
+marked as the target only when its exact verified Gaia ID is in the cone.
+Existing live cache files are reused as they were.
+
+Downloaded all 2,122 missing fields in about 14 minutes using four workers.
+The new files contain 273,156 Gaia sources and occupy 65,357,118 bytes.
+With 402 reused files, coverage is 2,524 of 2,524 labelled stars (100%).
+The fields contain 2,507 matched targets (2,120 new and 387 reused), with
+two new fields lacking a verified target. The independent cache check
+confirmed the source counts, magnitude and separation cuts, unique source IDs
+and exact target flags in every new file. A normal rerun found zero missing
+fields and produced the same report. All 28 vetting tests passed offline
+on Python 3.13.
+
+See [`neighbours_coverage.json`](../../../backend/app/ml/vet/neighbours_coverage.json)
+for counts and the TIC IDs without verified matches. Downloaded data and the
+identity checkpoint are gitignored under `backend/data/ml/`.
 
 ## Comments
 
@@ -54,4 +85,5 @@ Coverage report shows at least 95% of the labelled stars with a neighbour file; 
   binary-float rounding, which does not establish exact Gaia identity. An
   authoritative integer ID source is needed for the exact-match step.
 - Download approval is pending. No requests were made to Gaia.
+- APPROVED by Gubs2709 2026-12-11 (requester approval in chat).
 
