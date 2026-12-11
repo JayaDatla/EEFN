@@ -108,3 +108,62 @@ ephemerides were selected retrospectively, and TFOP dispositions may use the
 same light curves. The report includes duration and observed-transit
 breakdowns, the paired TIC bootstrap intervals, and the cohort exclusions.
 [TESS experiment report](../../backend/app/ml/vet/lc_branch_tess_report.json) · [Coverage report](../../backend/app/ml/vet/tess_lc_coverage.json)
+
+## Ticket 09 — Light-curve and Gaia fusion
+
+The independent stack (A+B) trailed TOI-only on every split. The full stack
+(A+B+C) recovered that gap and beat the catalog reference in grouped CV,
+while its point estimate fell below the catalog reference at all three
+forward cutoffs. Keep both scores out of the app on this evidence.
+Catalog features overlap with evidence used for TFOP dispositions. Label
+circularity probably explains part of the gain over A+B, and this experiment
+cannot establish how much of the gain it explains.
+
+| Protocol | Full minus A+B | A+B minus TOI-only | Full minus catalog |
+|---|---:|---:|---:|
+| Grouped | 0.0653 [0.0549, 0.0769] | -0.0390 [-0.0549, -0.0234] | 0.0199 [0.0136, 0.0264] |
+| 2020 | 0.1076 [0.0827, 0.1335] | -0.0877 [-0.1250, -0.0494] | -0.0018 [-0.0169, 0.0145] |
+| 2021 | 0.1328 [0.0946, 0.1725] | -0.1468 [-0.2024, -0.0918] | -0.0196 [-0.0424, 0.0033] |
+| 2022 | 0.1567 [0.0899, 0.2278] | -0.2026 [-0.3060, -0.1029] | -0.0370 [-0.0841, 0.0100] |
+
+Brackets give paired 95% TIC-bootstrap intervals for ROC-AUC differences.
+The frozen, covered test sets contain 2,268 grouped, 887, 390 and 150 TOIs,
+respectively. Removing A increased the point estimate at every forward
+cutoff. The paired intervals for those A ablations included zero.
+
+| Protocol | Model | ROC-AUC [95% CI] | PR-AUC [95% CI] | Brier [95% CI] |
+|---|---|---:|---:|---:|
+| Grouped | TOI-only | 0.9143 [0.9022, 0.9250] | 0.9164 [0.9002, 0.9299] | 0.1125 [0.1044, 0.1212] |
+| Grouped | Catalog (C) | 0.9207 [0.9089, 0.9316] | 0.9194 [0.9028, 0.9341] | 0.1073 [0.0991, 0.1159] |
+| Grouped | A+B | 0.8753 [0.8602, 0.8893] | 0.8825 [0.8631, 0.9004] | 0.1422 [0.1342, 0.1505] |
+| Grouped | A+B+C | 0.9406 [0.9308, 0.9495] | 0.9410 [0.9259, 0.9542] | 0.0941 [0.0865, 0.1020] |
+| Grouped | B+C | 0.9276 [0.9165, 0.9383] | 0.9266 [0.9105, 0.9415] | 0.1033 [0.0951, 0.1116] |
+| Grouped | A+C | 0.9344 [0.9242, 0.9437] | 0.9343 [0.9195, 0.9480] | 0.0996 [0.0923, 0.1077] |
+| Grouped | A+B (drop C) | 0.8753 [0.8602, 0.8893] | 0.8825 [0.8631, 0.9004] | 0.1422 [0.1342, 0.1505] |
+| 2020 | TOI-only | 0.7858 [0.7551, 0.8172] | 0.8049 [0.7652, 0.8431] | 0.2066 [0.1874, 0.2264] |
+| 2020 | Catalog (C) | 0.8076 [0.7779, 0.8355] | 0.8123 [0.7709, 0.8522] | 0.1858 [0.1682, 0.2043] |
+| 2020 | A+B | 0.6981 [0.6636, 0.7330] | 0.7327 [0.6878, 0.7766] | 0.2256 [0.2125, 0.2389] |
+| 2020 | A+B+C | 0.8058 [0.7774, 0.8343] | 0.8128 [0.7723, 0.8518] | 0.1823 [0.1681, 0.1967] |
+| 2020 | B+C | 0.8165 [0.7874, 0.8437] | 0.8253 [0.7861, 0.8628] | 0.1772 [0.1641, 0.1915] |
+| 2020 | A+C | 0.7998 [0.7708, 0.8289] | 0.7998 [0.7584, 0.8411] | 0.1851 [0.1706, 0.1999] |
+| 2020 | A+B (drop C) | 0.6981 [0.6636, 0.7330] | 0.7327 [0.6878, 0.7766] | 0.2256 [0.2125, 0.2389] |
+| 2021 | TOI-only | 0.8404 [0.7954, 0.8802] | 0.9123 [0.8796, 0.9411] | 0.1957 [0.1661, 0.2253] |
+| 2021 | Catalog (C) | 0.8460 [0.7998, 0.8875] | 0.9031 [0.8588, 0.9418] | 0.1747 [0.1465, 0.2077] |
+| 2021 | A+B | 0.6936 [0.6343, 0.7502] | 0.7994 [0.7413, 0.8556] | 0.2432 [0.2159, 0.2694] |
+| 2021 | A+B+C | 0.8264 [0.7775, 0.8709] | 0.8811 [0.8324, 0.9285] | 0.1787 [0.1537, 0.2063] |
+| 2021 | B+C | 0.8350 [0.7855, 0.8809] | 0.8868 [0.8368, 0.9300] | 0.1720 [0.1461, 0.2010] |
+| 2021 | A+C | 0.8280 [0.7808, 0.8693] | 0.8837 [0.8363, 0.9311] | 0.1818 [0.1560, 0.2108] |
+| 2021 | A+B (drop C) | 0.6936 [0.6343, 0.7502] | 0.7994 [0.7413, 0.8556] | 0.2432 [0.2159, 0.2694] |
+| 2022 | TOI-only | 0.8492 [0.7687, 0.9201] | 0.9233 [0.8714, 0.9654] | 0.1536 [0.1175, 0.1907] |
+| 2022 | Catalog (C) | 0.8404 [0.7647, 0.9068] | 0.9284 [0.8821, 0.9648] | 0.1710 [0.1274, 0.2174] |
+| 2022 | A+B | 0.6466 [0.5476, 0.7468] | 0.8219 [0.7458, 0.8948] | 0.2623 [0.2164, 0.3074] |
+| 2022 | A+B+C | 0.8034 [0.7198, 0.8811] | 0.8911 [0.8197, 0.9531] | 0.1876 [0.1458, 0.2316] |
+| 2022 | B+C | 0.8307 [0.7477, 0.9077] | 0.9145 [0.8550, 0.9619] | 0.1717 [0.1314, 0.2143] |
+| 2022 | A+C | 0.8031 [0.7222, 0.8768] | 0.9045 [0.8435, 0.9546] | 0.1854 [0.1447, 0.2289] |
+| 2022 | A+B (drop C) | 0.6466 [0.5476, 0.7468] | 0.8219 [0.7458, 0.8948] | 0.2623 [0.2164, 0.3074] |
+
+Each branch produces inner out-of-fold scores for the regularized logistic
+stack. Outer test TICs stay outside both fits. Intervals on the absolute
+metrics resample the covered test TICs. These remain retrospective archive
+comparisons on the subset with usable light curves.
+[Fusion report](../../backend/app/ml/vet/fusion_report.json)

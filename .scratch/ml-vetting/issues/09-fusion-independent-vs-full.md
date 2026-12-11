@@ -1,6 +1,6 @@
 # 09 Fusion: independent model vs full model
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 04, 08
 Gate: none
@@ -23,7 +23,22 @@ A table of AUC, PR-AUC, Brier with CIs for every model and ablation, plus a writ
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+All four frozen protocols ran with nested TIC-grouped stacking. Full minus
+independent ROC-AUC was +0.0653 [0.0549, 0.0769] in grouped CV and
++0.1076 [0.0827, 0.1335], +0.1328 [0.0946, 0.1725] and
++0.1567 [0.0899, 0.2278] for the forward cutoffs.
+The independent stack trailed TOI-only everywhere. The full stack beat the
+catalog reference in grouped CV and trailed its point estimate at all forward
+cutoffs. TFOP's use of catalog evidence probably explains part of the gain
+over A+B through label circularity. These results do not support shipping a
+score. The two artifacts are experimental.
+[Results tables](../../../docs/ml/RESULTS.md) · [Fusion report](../../../backend/app/ml/vet/fusion_report.json)
 
 ## Comments
+
+- Before fitting, reuse Ticket 08's covered cohort, Gaia-alias and Kepler
+  exclusions, and sector release cutoff. Fit gradient boosting with the fixed
+  existing settings. Fit an L2 logistic stack on three grouped inner folds
+  inside each frozen outer training fold. No hyperparameter search. Compare
+  both stacks, all drop-one variants and the two matched tabular references.
 
