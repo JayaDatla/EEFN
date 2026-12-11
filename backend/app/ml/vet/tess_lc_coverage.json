@@ -1,0 +1,2332 @@
+{
+  "dataset_sha256": "fc5b3bd81fc01694c639a882069e2273e4f63cc77f03fd7a3ae86db0db16fe21",
+  "manifest_sha256": "a49034ba7231b22db6589860fdea272c1969c0ca98adece770df0226d48d69fa",
+  "metadata_captured_at": "2026-12-11T03:01:15.354364+00:00",
+  "selection_rule": "Maximum complete ephemeris transit windows inside MAST bounds, then longer span, then earlier sector. Without a period, count the single published transit only.",
+  "n_labelled_tois": 2667,
+  "n_labelled_tics": 2524,
+  "n_with_data": 2390,
+  "n_without_data": 277,
+  "coverage": 0.896137982752156,
+  "n_tics_with_data": 2247,
+  "n_unique_products": 2289,
+  "n_selected_products": 2289,
+  "n_selected_zero_predicted_transits": 6,
+  "n_with_data_without_period": 27,
+  "n_products_with_known_public_release": 2289,
+  "fits_transfer_bytes": 4875560640,
+  "native_array_cache_bytes": 632530032,
+  "by_label": {
+    "CP": {
+      "total": 732,
+      "with_data": 725,
+      "without_data": 7,
+      "coverage": 0.9904371584699454
+    },
+    "FA": {
+      "total": 100,
+      "with_data": 93,
+      "without_data": 7,
+      "coverage": 0.93
+    },
+    "FP": {
+      "total": 1244,
+      "with_data": 982,
+      "without_data": 262,
+      "coverage": 0.7893890675241158
+    },
+    "KP": {
+      "total": 591,
+      "with_data": 590,
+      "without_data": 1,
+      "coverage": 0.9983079526226735
+    }
+  },
+  "by_creation_year": {
+    "2018": {
+      "total": 152,
+      "with_data": 141,
+      "without_data": 11,
+      "coverage": 0.9276315789473685
+    },
+    "2019": {
+      "total": 928,
+      "with_data": 841,
+      "without_data": 87,
+      "coverage": 0.90625
+    },
+    "2020": {
+      "total": 450,
+      "with_data": 418,
+      "without_data": 32,
+      "coverage": 0.9288888888888889
+    },
+    "2021": {
+      "total": 622,
+      "with_data": 532,
+      "without_data": 90,
+      "coverage": 0.8553054662379421
+    },
+    "2022": {
+      "total": 273,
+      "with_data": 267,
+      "without_data": 6,
+      "coverage": 0.978021978021978
+    },
+    "2023": {
+      "total": 111,
+      "with_data": 101,
+      "without_data": 10,
+      "coverage": 0.9099099099099099
+    },
+    "2024": {
+      "total": 58,
+      "with_data": 42,
+      "without_data": 16,
+      "coverage": 0.7241379310344828
+    },
+    "2025": {
+      "total": 69,
+      "with_data": 44,
+      "without_data": 25,
+      "coverage": 0.6376811594202898
+    },
+    "2026": {
+      "total": 4,
+      "with_data": 4,
+      "without_data": 0,
+      "coverage": 1.0
+    }
+  },
+  "median_tmag": {
+    "with_data": {
+      "n": 2390,
+      "median": 10.81645
+    },
+    "without_data": {
+      "n": 277,
+      "median": 10.9415
+    }
+  },
+  "missing_reasons": {
+    "no_single_sector_120s_spoc_product": 277
+  },
+  "missing_tois": [
+    {
+      "toi": "1029.01",
+      "tic": 374908020,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1113.01",
+      "tic": 290348382,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1118.01",
+      "tic": 90919952,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1121.01",
+      "tic": 24094603,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1122.01",
+      "tic": 304774444,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1126.01",
+      "tic": 405862830,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1129.01",
+      "tic": 91576611,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1090.01",
+      "tic": 361034196,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1102.01",
+      "tic": 311890977,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1172.01",
+      "tic": 1717732429,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1177.01",
+      "tic": 169177766,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1185.01",
+      "tic": 83210867,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1164.01",
+      "tic": 16102323,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1332.01",
+      "tic": 387664868,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1299.01",
+      "tic": 258777134,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1303.01",
+      "tic": 185405474,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1316.01",
+      "tic": 15565627,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1390.01",
+      "tic": 365389353,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1392.01",
+      "tic": 416987878,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1397.01",
+      "tic": 64553698,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1354.01",
+      "tic": 365683032,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1367.01",
+      "tic": 129539786,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1374.01",
+      "tic": 190430205,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1375.01",
+      "tic": 190442486,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1377.01",
+      "tic": 240613164,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1384.01",
+      "tic": 328167090,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1427.01",
+      "tic": 2041563029,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1495.01",
+      "tic": 431148743,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1497.01",
+      "tic": 371673488,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1498.01",
+      "tic": 316402246,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1499.01",
+      "tic": 414870287,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1500.01",
+      "tic": 377420580,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1501.01",
+      "tic": 329145325,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1502.01",
+      "tic": 410528770,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1503.01",
+      "tic": 428065977,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1504.01",
+      "tic": 326114850,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1509.01",
+      "tic": 272828463,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1510.01",
+      "tic": 377739433,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1513.01",
+      "tic": 269509393,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1514.01",
+      "tic": 270238522,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1517.01",
+      "tic": 455962313,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1519.01",
+      "tic": 272049972,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1483.01",
+      "tic": 452803785,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1556.01",
+      "tic": 405794804,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1557.01",
+      "tic": 320506985,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1558.01",
+      "tic": 117322779,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1561.01",
+      "tic": 245462406,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1562.01",
+      "tic": 249862365,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1566.01",
+      "tic": 256414077,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1570.01",
+      "tic": 285674856,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1575.01",
+      "tic": 316254876,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1577.01",
+      "tic": 332154944,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1578.01",
+      "tic": 348135793,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1579.01",
+      "tic": 354400186,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1583.01",
+      "tic": 403256331,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1584.01",
+      "tic": 418987806,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "152.01",
+      "tic": 403287048,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1524.01",
+      "tic": 314338017,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1526.01",
+      "tic": 313761775,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1529.01",
+      "tic": 312259170,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1530.01",
+      "tic": 312469860,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1534.01",
+      "tic": 354600221,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1535.01",
+      "tic": 420288086,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1540.01",
+      "tic": 318746829,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1543.01",
+      "tic": 431585347,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1545.01",
+      "tic": 127425841,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1547.01",
+      "tic": 409520860,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1549.01",
+      "tic": 191146556,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1550.01",
+      "tic": 241065596,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1624.01",
+      "tic": 461387302,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1625.01",
+      "tic": 470852531,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "164.01",
+      "tic": 79395355,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1587.01",
+      "tic": 458914949,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1590.01",
+      "tic": 71854745,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1591.01",
+      "tic": 82010657,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1594.01",
+      "tic": 201154493,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1595.01",
+      "tic": 385105624,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1597.01",
+      "tic": 68152139,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "160.01",
+      "tic": 253917293,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1600.01",
+      "tic": 187029841,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1604.01",
+      "tic": 118301361,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1607.01",
+      "tic": 26433869,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1618.01",
+      "tic": 376838000,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1657.01",
+      "tic": 27677846,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1662.01",
+      "tic": 339538183,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1665.01",
+      "tic": 354006740,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1666.01",
+      "tic": 368536386,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1667.01",
+      "tic": 409183335,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1672.01",
+      "tic": 468828873,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1674.01",
+      "tic": 73104318,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "1679.01",
+      "tic": 9837861,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2412.01",
+      "tic": 684936227,
+      "label": "FA",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2417.01",
+      "tic": 49617263,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2651.01",
+      "tic": 29830212,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2675.01",
+      "tic": 179033846,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2680.01",
+      "tic": 219366908,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2228.01",
+      "tic": 61733521,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2230.01",
+      "tic": 129432342,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2237.01",
+      "tic": 389238529,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2708.01",
+      "tic": 452810327,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2713.01",
+      "tic": 332660287,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2027.01",
+      "tic": 335996558,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2028.01",
+      "tic": 336456596,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2029.01",
+      "tic": 445254275,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2239.01",
+      "tic": 388130235,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2240.01",
+      "tic": 98494121,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2249.01",
+      "tic": 152714791,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2468.01",
+      "tic": 31114545,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2469.01",
+      "tic": 117843067,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2475.01",
+      "tic": 373453507,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2480.01",
+      "tic": 1449756,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2717.01",
+      "tic": 269077474,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2034.01",
+      "tic": 427279997,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2041.01",
+      "tic": 54364414,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2042.01",
+      "tic": 269424395,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2044.01",
+      "tic": 270333769,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2483.01",
+      "tic": 219151731,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2775.01",
+      "tic": 36574157,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2052.01",
+      "tic": 1100766816,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2059.01",
+      "tic": 403308915,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2511.01",
+      "tic": 124702477,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2732.01",
+      "tic": 34466256,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2061.01",
+      "tic": 327577308,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2066.01",
+      "tic": 141663460,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2517.01",
+      "tic": 48178229,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2323.01",
+      "tic": 293527670,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2113.01",
+      "tic": 1400212743,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2115.01",
+      "tic": 54464870,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2340.01",
+      "tic": 29959761,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2354.01",
+      "tic": 219766989,
+      "label": "FP",
+      "year": "2020",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2623.01",
+      "tic": 403288821,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2632.01",
+      "tic": 231703293,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3466.01",
+      "tic": 284254253,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3467.01",
+      "tic": 453289469,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3468.01",
+      "tic": 282091493,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "321.01",
+      "tic": 175476629,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3472.01",
+      "tic": 275562670,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3482.01",
+      "tic": 254629854,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3742.01",
+      "tic": 286696848,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3236.01",
+      "tic": 242460075,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "377.01",
+      "tic": 139285736,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "378.01",
+      "tic": 20892672,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3253.01",
+      "tic": 112037203,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3257.01",
+      "tic": 76505260,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "300.01",
+      "tic": 166697854,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3843.01",
+      "tic": 841226527,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3008.01",
+      "tic": 383666033,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3565.01",
+      "tic": 1965256662,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3036.01",
+      "tic": 390157607,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3572.01",
+      "tic": 1976308113,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3579.01",
+      "tic": 316606244,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3323.01",
+      "tic": 305512837,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "335.01",
+      "tic": 41865539,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3614.01",
+      "tic": 233831759,
+      "label": "FA",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2805.01",
+      "tic": 5024743,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "2811.01",
+      "tic": 78775584,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3627.01",
+      "tic": 1979500576,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3369.01",
+      "tic": 190981760,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "337.01",
+      "tic": 155986102,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3372.01",
+      "tic": 131036011,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3375.01",
+      "tic": 185482513,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3377.01",
+      "tic": 184670625,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3388.01",
+      "tic": 173860688,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "339.01",
+      "tic": 69838258,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3392.01",
+      "tic": 80174172,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3399.01",
+      "tic": 153197346,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "313.01",
+      "tic": 9102327,
+      "label": "FP",
+      "year": "2018",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3402.01",
+      "tic": 152685831,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3672.01",
+      "tic": 50943163,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3420.01",
+      "tic": 293978434,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3423.01",
+      "tic": 144970275,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3424.01",
+      "tic": 283702603,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3164.01",
+      "tic": 419946164,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3436.01",
+      "tic": 132320310,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3440.01",
+      "tic": 208030798,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4229.01",
+      "tic": 319282294,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4232.01",
+      "tic": 126357909,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3987.01",
+      "tic": 452972453,
+      "label": "FA",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3990.01",
+      "tic": 420446142,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3994.01",
+      "tic": 372505528,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4256.01",
+      "tic": 77102895,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4258.01",
+      "tic": 74484886,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4715.01",
+      "tic": 268372005,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4268.01",
+      "tic": 341272282,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4032.01",
+      "tic": 387603144,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4300.01",
+      "tic": 266843799,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4545.01",
+      "tic": 610976842,
+      "label": "KP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4800.01",
+      "tic": 280307604,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4808.01",
+      "tic": 126772538,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3864.01",
+      "tic": 1001477809,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4375.01",
+      "tic": 343708863,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4396.01",
+      "tic": 379723086,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3917.01",
+      "tic": 68035558,
+      "label": "FA",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3920.01",
+      "tic": 2016376984,
+      "label": "FA",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3925.01",
+      "tic": 435167167,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4423.01",
+      "tic": 344600402,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3938.01",
+      "tic": 367333043,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4207.01",
+      "tic": 37242226,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4669.01",
+      "tic": 71401634,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4213.01",
+      "tic": 32408928,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4216.01",
+      "tic": 187861378,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4219.01",
+      "tic": 114103136,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4222.01",
+      "tic": 318054782,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4225.01",
+      "tic": 141405814,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4682.01",
+      "tic": 449197624,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4683.01",
+      "tic": 264460005,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3976.01",
+      "tic": 154293917,
+      "label": "CP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3979.01",
+      "tic": 444523623,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3983.01",
+      "tic": 20303110,
+      "label": "FA",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "3985.01",
+      "tic": 604863428,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5634.01",
+      "tic": 119585136,
+      "label": "CP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5640.01",
+      "tic": 373729723,
+      "label": "FP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5648.01",
+      "tic": 23863106,
+      "label": "FP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5429.01",
+      "tic": 5800958,
+      "label": "FP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4934.01",
+      "tic": 292797572,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4946.01",
+      "tic": 319783554,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "4964.01",
+      "tic": 406443564,
+      "label": "FP",
+      "year": "2021",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6207.01",
+      "tic": 432422552,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "597.01",
+      "tic": 146208651,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "648.01",
+      "tic": 78672342,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6764.01",
+      "tic": 148523092,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6279.01",
+      "tic": 449951606,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6542.01",
+      "tic": 255851356,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "606.01",
+      "tic": 122262940,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6094.01",
+      "tic": 35883621,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6368.01",
+      "tic": 274002141,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6628.01",
+      "tic": 75650448,
+      "label": "CP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6656.01",
+      "tic": 262457587,
+      "label": "FA",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5899.01",
+      "tic": 126171392,
+      "label": "FP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "591.01",
+      "tic": 146261607,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "5920.01",
+      "tic": 467006627,
+      "label": "FP",
+      "year": "2022",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7220.01",
+      "tic": 344416349,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7244.01",
+      "tic": 435673126,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7247.01",
+      "tic": 51318828,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6994.01",
+      "tic": 55390413,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6996.01",
+      "tic": 41875043,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7250.01",
+      "tic": 459728249,
+      "label": "CP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7260.01",
+      "tic": 418866096,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7265.01",
+      "tic": 275717567,
+      "label": "CP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7007.01",
+      "tic": 289441015,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7275.01",
+      "tic": 172376068,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7519.01",
+      "tic": 156678143,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7527.01",
+      "tic": 187495621,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7042.01",
+      "tic": 345724317,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7302.01",
+      "tic": 399613138,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7051.01",
+      "tic": 18574158,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7065.01",
+      "tic": 383723559,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7332.01",
+      "tic": 273069412,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7335.01",
+      "tic": 75417968,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7345.01",
+      "tic": 243283955,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6849.01",
+      "tic": 434100688,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7350.01",
+      "tic": 257052211,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7352.01",
+      "tic": 411347315,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6866.01",
+      "tic": 344224831,
+      "label": "FP",
+      "year": "2023",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7104.01",
+      "tic": 371579161,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7114.01",
+      "tic": 365712006,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7372.01",
+      "tic": 369581703,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7373.01",
+      "tic": 10552342,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6876.01",
+      "tic": 377024332,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6878.01",
+      "tic": 262135904,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7121.01",
+      "tic": 469436001,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7605.01",
+      "tic": 393626873,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7137.01",
+      "tic": 161687209,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7146.01",
+      "tic": 402848417,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7149.01",
+      "tic": 459323923,
+      "label": "CP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7415.01",
+      "tic": 374177909,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7416.01",
+      "tic": 191373021,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7417.01",
+      "tic": 25624952,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7418.01",
+      "tic": 291732201,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6920.01",
+      "tic": 84126162,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7431.01",
+      "tic": 347018922,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7189.01",
+      "tic": 18885659,
+      "label": "CP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "7193.01",
+      "tic": 325086150,
+      "label": "FP",
+      "year": "2025",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "6952.01",
+      "tic": 400466395,
+      "label": "FP",
+      "year": "2024",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "956.01",
+      "tic": 146434840,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "985.01",
+      "tic": 425220920,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    },
+    {
+      "toi": "937.01",
+      "tic": 425163745,
+      "label": "FP",
+      "year": "2019",
+      "reason": "no_single_sector_120s_spoc_product",
+      "error": null
+    }
+  ]
+}

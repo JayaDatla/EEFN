@@ -1,6 +1,6 @@
 # 07 TESS light curves for the labelled TOIs
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 01
 Gate: HUMAN APPROVAL (large download, likely tens of GB, estimate first)
@@ -26,7 +26,24 @@ Coverage report. Note any bias: TOIs without 2-minute data may differ systematic
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+Downloaded and verified 2,289 distinct two-minute SPOC products covering
+2,390 of 2,667 labelled TOIs (89.61%). The other 277 had no matching
+single-sector product. All selected products downloaded successfully.
+The download totalled 4,875,560,640 FITS bytes and the gitignored native
+cadence arrays occupy 632,530,032 bytes.
+
+Sector selection maximizes complete predicted transit windows within the MAST
+observation bounds, breaking ties by longer observation span and earlier
+sector. For the 27 TOIs without a published period, only the documented event
+can be counted. These files contribute to acquisition coverage. Ticket 08
+requires a period to fold a curve. Siblings share identical selected products.
+An independent enumeration verified every selected sector.
+
+Coverage was 725/732 CP, 590/591 KP, 982/1,244 FP and 93/100 FA.
+By creation year it ranged from 44/69 in 2025 to 4/4 in 2026. The median
+TESS magnitude was 10.81645 with data and 10.9415 without data.
+See [coverage report](../../../backend/app/ml/vet/tess_lc_coverage.json) for
+all year counts and missing TOIs.
 
 ## Comments
 
@@ -73,4 +90,5 @@ Coverage report. Note any bias: TOIs without 2-minute data may differ systematic
   time-forward evaluation.
 - Download approval is pending. Used catalogue and product metadata
   only. No light-curve FITS bodies were requested.
+- APPROVED by Gubs2709 2026-12-11 (requester approval in chat for one sector per labelled TOI).
 

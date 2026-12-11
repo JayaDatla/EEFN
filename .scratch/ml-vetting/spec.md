@@ -186,7 +186,7 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 | 04 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/exp_contamination_report.json` |
 | 05 | resolved | 2026-12-11 | Codex | `backend/data/ml/kepler_large/kepler_large_metadata.json` (local) |
 | 06 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/lc_branch_v2_report.json` |
-| 07 | open | | | |
+| 07 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/tess_lc_coverage.json` |
 | 08 | open | | | |
 | 09 | open | | | |
 | 10 | open | | | |
@@ -203,3 +203,4 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 - 2026-12-11: Ticket 04 passed the pre-registered gate against both baselines. The grouped Gaia ID overlap and the partly independent nature of the branch are recorded with the results.
 - 2026-12-11: Ticket 05 verified 1,380 usable Kepler KOIs from the approved 1,200-star batch. Of these, 220 have catalogue durations under two hours.
 - 2026-12-11: Ticket 06 retrained the Kepler light-curve branch and recorded the grouped and duration comparisons. The candidate artifact is available for later TESS evaluation.
+- 2026-12-11: Ticket 07 verified 2,289 TESS sectors and covered 2,390 of 2,667 labelled TOIs. The coverage report records the shortfall by label and year.
