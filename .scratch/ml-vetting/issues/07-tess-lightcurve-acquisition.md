@@ -30,3 +30,47 @@ Coverage report. Note any bias: TOIs without 2-minute data may differ systematic
 
 ## Comments
 
+- 2026-12-11 preflight. The checkout has the saved TESS transfer report
+  (50 vetted TOIs and 7 recorded as having no light curve). The transfer
+  evaluator's optional cache stores predictions, and its fetcher deletes
+  temporary FITS files. Neither that cache nor any reusable TESS cadence
+  arrays or FITS files were found in the checkout or the checked local
+  MAST and Lightkurve cache locations.
+- Sampled 20 labelled TOI rows with Python `random.Random(42).sample` in
+  repository CSV order. They represent 20 distinct TICs. The full frozen
+  catalogue has 2,667 labelled TOIs on 2,524 TICs. Queried the
+  [MAST observation and product metadata](https://mast.stsci.edu/api/v0/_services.html)
+  for public, single-sector TESS SPOC 120-second science light curves, and
+  the NASA TOI table for transit epochs. Counted each TIC-sector once.
+  Nineteen TOIs had matching products (12/12 CP or KP and 7/8 FP or FA).
+  The missing sample was TOI 1562.01, TIC 249862365 (FP, Tmag 9.10).
+  The small sample gives a planning estimate. The acquisition coverage
+  report should check availability by disposition, creation year and Tmag.
+- For each available sample, ranked sectors by the number of complete
+  predicted transit windows inside the MAST observation start and end
+  bounds, using that TOI's epoch, orbital period and duration. Broke ties
+  by longer observation span and then earlier sector. The resulting
+  19 files total 40,236,480 bytes. Their mean is 2.12 MB including a
+  3.96 MB extended-sector product, with a 2.04 MB median and a 1.90 MB
+  minimum. The predicted counts use sector bounds and may overcount
+  transits lost to cadence gaps and quality cuts.
+- Extrapolating the full sample, with zero bytes for the missing product,
+  gives **5.08–5.37 GB of FITS transfer** for the one-sector acquisition.
+  The lower estimate reuses one sector per TIC and the upper estimate
+  allows each sibling TOI to choose its own sector. The empirical
+  resampling interval for the per-TOI projection is 4.57–6.14 GB.
+  Identical TIC-sector files can be shared. Reserving **10 GB** covers
+  the projected FITS, roughly 1–2 GB of native-cadence time and flux
+  arrays, temporary files and logs. D: had **98.4 GB free**. At a
+  planning rate of 5 MB/s, file transfer takes about 17–18 minutes.
+  Budget **0.5–1.5 hours** including product lookups, pauses, parsing
+  and retries. TESS download throughput has yet to be measured.
+- As a comparison, all 147 matching sector products in the 20-TOI
+  sample total 285,364,800 bytes. Acquiring every sector projects to
+  roughly **36–38 GB of FITS transfer**, before derived arrays.
+  One selected sector per TOI is the current estimate and acquisition
+  plan. Retain the selected sector and observation dates for the later
+  time-forward evaluation.
+- Download approval is pending. Used catalogue and product metadata
+  only. No light-curve FITS bodies were requested.
+
