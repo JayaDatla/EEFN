@@ -191,8 +191,8 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 | 09 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/fusion_report.json` |
 | 10 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/calibration_report.json` |
 | 11 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/explanation_stability_report.json` |
-| 12 | human only | | | |
-| 13 | blocked until about 2027-04 | | | |
+| 12 | resolved without shipping | 2026-12-11 | Requester | `docs/ml/RESULTS.md` |
+| 13 | model and policy frozen, evaluation blocked until 2027-04 and 60 resolved | 2026-12-11 | Codex | `backend/app/ml/vet/prospective_fusion_policy.json` |
 
 ### Progress log (append, newest last; never rewrite history)
 
@@ -208,3 +208,4 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 - 2026-12-11: Ticket 09 completed nested fusion and ablations. A+B fell below TOI-only and the full stack fell below the catalog reference at each forward cutoff.
 - 2026-12-11: Ticket 10 completed held-out calibration and abstention. Sigmoid passed for A+B. Both full-stack calibrators missed the forward gate.
 - 2026-12-11: Ticket 11 verified additive TreeSHAP-derived explanations and measured bootstrap rank stability. Ticket 12 remains a human decision, and Ticket 13 remains behind its dependency and prospective timing gate.
+- 2026-12-11: The requester closed Ticket 12 without shipping. Ticket 13 froze the research artifact and policy before querying or inspecting outcomes.

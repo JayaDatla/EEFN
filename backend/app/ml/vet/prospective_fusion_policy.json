@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "research_only": true,
+  "frozen_at_utc": "2026-12-11T03:40:59.374478+00:00",
+  "training_base_git_commit": "580d50898561c95f326ad9b700746b50195aefaa",
+  "snapshot": {
+    "file": "snapshot_20261013_first.json",
+    "sha256": "928b52d1327691182fe82b113c2308d4050da79254639acaf44627e8a2b10c67",
+    "created_at": "2026-10-13T06:17:39.572676+00:00",
+    "n_candidates": 108,
+    "git_commit": "39734e03cfca012a194666f22110de3d689927e5"
+  },
+  "artifact": "prospective_fusion_frozen.pkl",
+  "artifact_sha256": "f42ceea35ba3b3438407b1f1d5293b81c1e345e3f2bdc70ce2671b0dc9d6d1f6",
+  "seed": 42,
+  "n_train": 1791,
+  "n_calibration": 440,
+  "n_train_tics": 1710,
+  "n_calibration_tics": 428,
+  "n_frozen_cohort_overlap_excluded": 7,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6"
+  },
+  "model": "Light curve + Gaia neighbour stack with sigmoid calibration on a disjoint, recent training-side TIC holdout",
+  "features": {
+    "A": [
+      "depth",
+      "snr",
+      "odd_even_sigma",
+      "secondary_depth",
+      "secondary_sigma",
+      "secondary_ratio",
+      "flatness",
+      "log_period",
+      "duration_h",
+      "dur_over_period",
+      "catalog_depth_ppm"
+    ],
+    "B": [
+      "target_G",
+      "has_target_match",
+      "nearest_sep",
+      "nearest_bright_sep",
+      "n_neigh_21",
+      "contam_ratio_21",
+      "min_dG_21",
+      "n_neigh_42",
+      "contam_ratio_42",
+      "min_dG_42",
+      "n_neigh_63",
+      "contam_ratio_63",
+      "min_dG_63"
+    ]
+  },
+  "input_provenance": {
+    "manifest_sha256": "a49034ba7231b22db6589860fdea272c1969c0ca98adece770df0226d48d69fa",
+    "coverage_sha256": "bbad49a5c0c6612285db37a800aa9299eb49da3230d635697ac85ca51d44f8f5",
+    "featurizer_sha256": "5b8f9046563df5a273a5b5f132e08a1a9bddb81ffe8bbb7385cece6fa1b516f1",
+    "script_sha256": "4d33e6637f730dea80512c80cbde532163073ecd0bf8ad74de213b44649729cf",
+    "dataset_sha256": "fc5b3bd81fc01694c639a882069e2273e4f63cc77f03fd7a3ae86db0db16fe21",
+    "splits_sha256": "6f8e26a3963c1c1013bd0670c63dd2b235bd52362d6fa53876a31027f2271af3",
+    "gaia_cache": {
+      "sha256": "a32c578d18a9d3b839ad77be482affb8acbb6106f666ea966087c677afbd8a22",
+      "counts": {
+        "downloaded_files": 2122,
+        "matched_targets": 2507,
+        "live_files": 402,
+        "live_files_at_400_source_limit": 22
+      }
+    }
+  },
+  "training_labels": "Use only the committed May 2026 labelled CSV, with catalogue release and row update before cohort registration.",
+  "class_threshold": 0.5,
+  "unsure_band": {
+    "lower_inclusive": 0.35,
+    "upper_exclusive": 0.65
+  },
+  "grade_lower_bounds": {
+    "A": 0.9,
+    "B": 0.75,
+    "C": 0.5,
+    "D": 0.25,
+    "F": 0.0
+  },
+  "scoring_inputs": [
+    "Use the registered TOI and TIC identifiers. Use the Ticket 07 sector-selection rule among public two-minute SPOC products with observation end and release at or before the freeze timestamp.",
+    "Use ephemerides and transit depth with documented availability by the freeze timestamp, without using later disposition fields. Apply Ticket 08 quality and coarse feature checks and the frozen A column order.",
+    "Use Gaia DR3 neighbours and the Ticket 02 extractor with the frozen B column order. Mark unavailable evidence explicitly.",
+    "Record missing score for unusable or unauditable inputs, without thresholding a fabricated score. Save and hash input provenance and predictions before joining outcomes."
+  ],
+  "evaluation": {
+    "first_look_not_before": "2027-04-01",
+    "minimum_resolved": 60,
+    "labels": {
+      "CP": 1,
+      "KP": 1,
+      "FP": 0,
+      "FA": 0
+    },
+    "metrics": [
+      "ROC-AUC",
+      "PR-AUC",
+      "Brier",
+      "10-bin ECE",
+      "coverage",
+      "answered accuracy"
+    ],
+    "uncertainty": "2,000 TIC bootstrap draws, seed 0; report sample counts and class support.",
+    "limits": "The cohort predates this model freeze. Report all eligible resolved cases and distinguish outcomes independently documented after the freeze. Outcomes with unknown timing cannot establish prospective performance."
+  }
+}

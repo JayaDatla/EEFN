@@ -231,8 +231,13 @@ a physical cause. [Stability report](../../backend/app/ml/vet/explanation_stabil
 
 ## Remaining gates
 
-Ticket 12 reserves the shipping decision for a human. The independent stack
-missed its baseline gate in Ticket 09, so the recorded recommendation is to
-keep the score out of the app. Ticket 13 requires that decision, a final
-model and policy frozen before outcomes are read, and at least 60 resolved
-TOIs. The plan sets that evaluation for about April 2027 at the earliest.
+The requester closed Ticket 12 without shipping either fusion score. The
+independent stack missed its baseline gate in Ticket 09.
+
+For Ticket 13, the research-only light curve + Gaia stack and its sigmoid
+calibrator are frozen. The policy fixes the 0.50 classification threshold
+and the 0.35–0.65 unsure band, and requires evidence provenance dated by
+the freeze. The cohort registration predates the model freeze. A future
+report must distinguish outcomes documented after this freeze when drawing
+prospective conclusions. Analysis awaits April 2027 and at least 60 resolved
+TOIs. [Frozen scoring policy](../../backend/app/ml/vet/prospective_fusion_policy.json)

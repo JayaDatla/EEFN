@@ -1,6 +1,6 @@
 # 12 Integration into the app (HUMAN ONLY)
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 11
 Gate: HUMAN ONLY. Do not start this ticket.
@@ -16,7 +16,11 @@ Integration touches `backend/app/api/**`, `backend/app/ml/predict.py`, the front
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+The requester decided on 2026-12-11 to close this ticket without shipping
+either fusion score. A+B fell below TOI-only in every frozen protocol.
+The models remain research artifacts. The app, queue order, API, and
+existing vetting rules retain their current behaviour.
+[Fusion results](../../../docs/ml/RESULTS.md)
 
 ## Comments
 
