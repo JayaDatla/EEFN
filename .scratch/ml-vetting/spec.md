@@ -183,7 +183,7 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 | 01 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/benchmark_report.json` |
 | 02 | resolved | 2026-12-11 | Codex | — |
 | 03 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/neighbours_coverage.json` |
-| 04 | open | | | |
+| 04 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/exp_contamination_report.json` |
 | 05 | open | | | |
 | 06 | open | | | |
 | 07 | open | | | |
@@ -200,3 +200,4 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 - 2026-12-11: Ticket 01 froze the splits and reproduced both grouped baselines and all three time-forward targets. The shuffled-label check and 11 offline tests passed on Python 3.13.
 - 2026-12-11: Ticket 02 implemented the Gaia neighbour features. Nine new offline tests passed, and an in-memory check processed all 512 cached fields.
 - 2026-12-11: Ticket 03 recovered exact Gaia DR3 source IDs and downloaded 2,122 missing fields after approval. Verified 100% file coverage and zero downloads on rerun.
+- 2026-12-11: Ticket 04 passed the pre-registered gate against both baselines. The grouped Gaia ID overlap and the partly independent nature of the branch are recorded with the results.
