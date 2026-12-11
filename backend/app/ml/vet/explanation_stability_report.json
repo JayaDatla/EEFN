@@ -1,0 +1,78 @@
+{
+  "manifest_sha256": "a49034ba7231b22db6589860fdea272c1969c0ca98adece770df0226d48d69fa",
+  "coverage_sha256": "bbad49a5c0c6612285db37a800aa9299eb49da3230d635697ac85ca51d44f8f5",
+  "featurizer_sha256": "5b8f9046563df5a273a5b5f132e08a1a9bddb81ffe8bbb7385cece6fa1b516f1",
+  "script_sha256": "afd68e10c6dd4ef1f4efc8341780bd63a6296e68955e106b49260817c0fbb717",
+  "dataset_sha256": "fc5b3bd81fc01694c639a882069e2273e4f63cc77f03fd7a3ae86db0db16fe21",
+  "splits_sha256": "6f8e26a3963c1c1013bd0670c63dd2b235bd52362d6fa53876a31027f2271af3",
+  "gaia_cache": {
+    "sha256": "a32c578d18a9d3b839ad77be482affb8acbb6106f666ea966087c677afbd8a22",
+    "counts": {
+      "downloaded_files": 2122,
+      "matched_targets": 2507,
+      "live_files": 402,
+      "live_files_at_400_source_limit": 22
+    }
+  },
+  "git_commit": "2a41733eff5238914bd9b23d41b3a348bdb2b194",
+  "seed": {
+    "outer": 0,
+    "bootstrap": [
+      11,
+      29
+    ]
+  },
+  "frozen_outer_fold": 0,
+  "resampling_unit": "TIC",
+  "n_outer_train": 1816,
+  "n_train": [
+    {
+      "seed": 11,
+      "n_train": 1800,
+      "n_unique_train_tics": 1091
+    },
+    {
+      "seed": 29,
+      "n_train": 1812,
+      "n_unique_train_tics": 1086
+    }
+  ],
+  "n_test": 452,
+  "n_test_tics": 425,
+  "rank_method": "Per-TOI Spearman rho on absolute probability-unit attributions, with tied ranks averaged.",
+  "limits": "One outer fold and two bootstrap refits measure repeatability under this perturbation. Attributions describe model associations and catalog evidence can overlap with human labelling.",
+  "models": {
+    "independent": {
+      "n_rows": 452,
+      "n_valid_spearman": 452,
+      "median_spearman_rho": 0.5856521739130434,
+      "mean_spearman_rho": 0.5806887264332434,
+      "spearman_rho_quartiles": [
+        0.4878260869565217,
+        0.5856521739130434,
+        0.6943478260869563
+      ],
+      "mean_top_5_shared_features": 2.940265486725664,
+      "median_top_5_shared_features": 3.0,
+      "max_additivity_error_bootstrap": 2.220446049250313e-16,
+      "max_additivity_error_saved_artifact": 1.5959455978986625e-16,
+      "artifact_sha256": "1dadaf267f7b9a8021af03259e6bf78d7794b7ff188e276271d6bc7d83a095e2"
+    },
+    "full": {
+      "n_rows": 452,
+      "n_valid_spearman": 452,
+      "median_spearman_rho": 0.6408797331915248,
+      "mean_spearman_rho": 0.6309830768293847,
+      "spearman_rho_quartiles": [
+        0.570037696147407,
+        0.6408797331915248,
+        0.6980599776316423
+      ],
+      "mean_top_5_shared_features": 3.0331858407079646,
+      "median_top_5_shared_features": 3.0,
+      "max_additivity_error_bootstrap": 2.6020852139652106e-16,
+      "max_additivity_error_saved_artifact": 2.220446049250313e-16,
+      "artifact_sha256": "a188cf222498f515a0564dce8c0f7312d9f20b2ea41aa5ac08d733d13da44344"
+    }
+  }
+}

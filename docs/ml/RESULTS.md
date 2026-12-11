@@ -209,3 +209,30 @@ predictions, with a training-side holdout from the latest TOI dates on
 forward tests. Counts, 10-bin reliability data, all three score variants
 and A–F grade-band false-positive fractions are in the report.
 [Calibration report](../../backend/app/ml/vet/calibration_report.json)
+
+## Ticket 11 — Explanation stability
+
+LightGBM provides TreeSHAP contributions for each branch. The explanation
+propagates them through the branch probability links and the logistic stack
+to reconstruct the raw fusion score. The branch share is its sum of absolute
+feature contributions divided by the total across all branches.
+
+| Stack | Median Spearman rho | Middle 50% | Mean shared top-five features |
+|---|---:|---:|---:|
+| Light curve + Gaia | 0.586 | 0.488–0.694 | 2.94 |
+| Full stack | 0.641 | 0.570–0.698 | 3.03 |
+
+Two independent TIC-bootstrap refits were compared on the same 452 held-out
+TOIs from the first frozen grouped fold. The rankings showed partial agreement
+and the typical row shared three top-five features for both stacks. Local
+attributions describe the fitted models' associations. Catalog features
+can reflect previous human vetting, and a large attribution does not establish
+a physical cause. [Stability report](../../backend/app/ml/vet/explanation_stability_report.json)
+
+## Remaining gates
+
+Ticket 12 reserves the shipping decision for a human. The independent stack
+missed its baseline gate in Ticket 09, so the recorded recommendation is to
+keep the score out of the app. Ticket 13 requires that decision, a final
+model and policy frozen before outcomes are read, and at least 60 resolved
+TOIs. The plan sets that evaluation for about April 2027 at the earliest.
