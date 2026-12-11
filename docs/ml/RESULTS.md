@@ -36,3 +36,43 @@ in training. The three time-forward tests contain zero such verified overlaps.
 The experiment preserves the pre-registered splits. The cache also combines
 402 original fields with 2,122 supplemental fields. The original queries had a
 smaller outer radius and 22 of the reused fields hit the 400-source cap.
+
+## Ticket 06 — Retrained Kepler light-curve branch
+
+The retrained LightGBM model had higher headline scores than the historical
+vetter. The columns use mean held-out fold metrics from five KIC-grouped folds
+repeated ten times. Fold SD describes variation across folds.
+
+| Metric | Historical v1.1 | Retrained v2 |
+|---|---:|---:|
+| KOIs / KIC stars | 205 / 169 | 1,380 / 1,184 |
+| Accuracy (fold SD) | 82.92% (5.64 pp) | 85.77% (1.68 pp) |
+| Macro-F1 | 0.8072 | 0.8382 |
+
+The v2 mean out-of-fold probabilities across all ten repeats gave 85.72%
+pooled accuracy and 0.8379 macro-F1. The new-cohort KIC bootstrap 95% intervals
+were 83.71–87.57% and 0.8147–0.8586, respectively.
+
+### Duration comparison
+
+Each model's duration table uses mean out-of-fold probabilities from five
+repeats. Brackets are Wilson 95% intervals over KOIs.
+
+| Transit duration | Historical KOIs | Historical accuracy [95% CI] | Retrained KOIs | Retrained accuracy [95% CI] |
+|---|---:|---:|---:|---:|
+| Under 2 h | 18 | 77.8% [54.8%, 91.0%] | 220 | 83.6% [78.2%, 87.9%] |
+| 2–4 h | 100 | 91.0% [83.8%, 95.2%] | 497 | 86.9% [83.7%, 89.6%] |
+| Over 4 h | 87 | 78.2% [68.4%, 85.6%] | 663 | 86.1% [83.3%, 88.5%] |
+
+Under two hours, v2 correctly classified 184 of 220 KOIs and recovered 67 of
+81 Planet Transit labels (82.7%). The historical vetter recovered 9 of 10
+(90.0%). The higher short-duration accuracy point estimate therefore comes
+with a lower planet-recall point estimate and a much larger evaluation sample.
+
+The historical and new cohorts differ in sampling and class mix. The
+historical training-star list is unavailable, so the numbers support a
+descriptive comparison of Kepler benchmarks. The new batch has no cross-matched
+2MASS or Pan-STARRS colours. It fell below the approximately 3,000 labelled stars
+required to consider a CNN. The shipped vetter remains in use and v2 is a
+candidate for the later TESS evaluation.
+[Experiment report](../../backend/app/ml/vet/lc_branch_v2_report.json)

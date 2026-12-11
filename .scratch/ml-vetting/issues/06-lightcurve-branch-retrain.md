@@ -1,6 +1,6 @@
 # 06 Retrain the light-curve branch on the larger Kepler set
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 05
 Gate: none
@@ -23,7 +23,39 @@ Report with the numbers above. If accuracy is lower than the old model, say so a
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+Rebuilt the shared features from the cached real light curves, reproduced the
+Ticket 05 feature matrix, and ran all 50 KIC-disjoint folds. On 1,380 KOIs
+from 1,184 KICs, v2 reached 85.77% mean fold accuracy (1.68 pp SD) and
+0.8382 macro-F1. The historical reports give 82.92% (5.64 pp SD) and 0.8072
+on 205 KOIs from 169 KICs.
+
+| Duration | v2 accuracy [Wilson 95% CI] | Historical accuracy [Wilson 95% CI] |
+|---|---:|---:|
+| Under 2 h | 83.6% [78.2%, 87.9%], n=220 | 77.8% [54.8%, 91.0%], n=18 |
+| 2–4 h | 86.9% [83.7%, 89.6%], n=497 | 91.0% [83.8%, 95.2%], n=100 |
+| Over 4 h | 86.1% [83.3%, 88.5%], n=663 | 78.2% [68.4%, 85.6%], n=87 |
+
+The 2–4 h accuracy point estimate was lower. Under 2 h, planet recall was
+67/81 (82.7%) versus 9/10 (90.0%) in the historical report. The different
+Kepler cohorts permit descriptive comparisons. All 48 relevant offline tests
+passed, and the existing serving class successfully loaded the candidate and
+vetted a real cached Kepler curve.
+
+The CNN gate was closed because the batch contained 1,184 labelled stars.
+The shipped model remains active. The new
+[`lc_branch_v2.pkl`](../../../backend/app/ml/vet/lc_branch_v2.pkl) is the
+candidate artifact for later evaluation. See the
+[report](../../../backend/app/ml/vet/lc_branch_v2_report.json) and
+[results write-up](../../../docs/ml/RESULTS.md).
 
 ## Comments
+
+- 2026-12-11, before fitting: reuse the old vetter's fixed LightGBM parameters
+  and training-only missingness augmentation. Use 5 KIC-grouped folds and seeds
+  0–9, with no parameter search. Report mean fold accuracy and macro-F1 as in
+  the old training report. For the duration comparison, average out-of-fold
+  probabilities from the first five repeats to match the old diagnostic.
+  Treat the old saved metrics as historical benchmarks on a different cohort.
+  The old study table and train-star list are absent from this checkout, so a
+  paired old-versus-new comparison on independently held-out stars is unavailable.
 

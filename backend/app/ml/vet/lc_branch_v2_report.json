@@ -1,0 +1,862 @@
+{
+  "git_commit": "9da7e23f6493ed087c5b79d4abb730e5a6653952",
+  "script_sha256": "f3f41f2cc1d75ea7281a4cef2728e1456d871a49db8fed844d97e227f24ed51f",
+  "ticket_05_training_sha256": "edcede3635fb0d37b13a19945ddbe71832d3b96242f63971ce6245ed01bebcc3",
+  "ticket_05_metadata_sha256": "f873621b69c372fca730cfeab9b48666957ba8805084a14d3b6a70eef734313e",
+  "shared_featurizer_sha256": "5b8f9046563df5a273a5b5f132e08a1a9bddb81ffe8bbb7385cece6fa1b516f1",
+  "model_version": "lightcurve-vetter-gbm-2.0.0",
+  "device": "cpu",
+  "versions": {
+    "python": "3.13.17",
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6"
+  },
+  "seed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "final_seed": 0,
+  "n_train": [
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103,
+    1104,
+    1104,
+    1104,
+    1105,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103,
+    1105,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1104,
+    1103,
+    1104,
+    1105,
+    1104,
+    1104
+  ],
+  "n_test": 1380,
+  "n_kois": 1380,
+  "n_stars": 1184,
+  "class_counts": {
+    "Planet Transit": 538,
+    "Eclipsing Binary": 625,
+    "Not Transit-Like": 217
+  },
+  "protocol": "5 stratified KIC-grouped folds, 10 repeats; unweighted headline means over 50 held-out folds",
+  "lightgbm_params": {
+    "n_estimators": 300,
+    "learning_rate": 0.03,
+    "num_leaves": 7,
+    "min_child_samples": 5,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 3.0,
+    "class_weight": "balanced",
+    "verbose": -1
+  },
+  "hyperparameter_search": "none",
+  "feature_names": [
+    "depth",
+    "snr",
+    "odd_even_sigma",
+    "secondary_depth",
+    "secondary_sigma",
+    "secondary_ratio",
+    "flatness",
+    "log_period",
+    "duration_h",
+    "dur_over_period",
+    "teff",
+    "rstar",
+    "catalog_depth_ppm",
+    "implied_rp_earth",
+    "dur_ratio",
+    "j_k",
+    "g_r",
+    "g_k"
+  ],
+  "missingness_augmentation": "Old vetter augmentation on training folds only",
+  "optional_features_entirely_missing": [
+    "j_k",
+    "g_r",
+    "g_k"
+  ],
+  "cv_accuracy_mean": 0.8576801444043324,
+  "cv_accuracy_std": 0.01675584710953292,
+  "cv_macro_f1_mean": 0.8381629076390071,
+  "cv_accuracy_with_stellar_inputs_missing": 0.8492031801296597,
+  "majority_class_baseline": 0.4528985507246377,
+  "folds": [
+    {
+      "seed": 0,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8514492753623188,
+      "macro_f1": 0.8350288767410977,
+      "masked_stellar_accuracy": 0.8405797101449275
+    },
+    {
+      "seed": 0,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8514492753623188,
+      "macro_f1": 0.839549228811649,
+      "masked_stellar_accuracy": 0.855072463768116
+    },
+    {
+      "seed": 0,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8695652173913043,
+      "macro_f1": 0.8476787580235857,
+      "masked_stellar_accuracy": 0.8731884057971014
+    },
+    {
+      "seed": 0,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8731884057971014,
+      "macro_f1": 0.8561261813816877,
+      "masked_stellar_accuracy": 0.8297101449275363
+    },
+    {
+      "seed": 0,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8442028985507246,
+      "macro_f1": 0.8241164844269884,
+      "masked_stellar_accuracy": 0.8586956521739131
+    },
+    {
+      "seed": 1,
+      "n_train": 1103,
+      "n_test": 277,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8700361010830325,
+      "macro_f1": 0.858998778998779,
+      "masked_stellar_accuracy": 0.851985559566787
+    },
+    {
+      "seed": 1,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8768115942028986,
+      "macro_f1": 0.8533817437043244,
+      "masked_stellar_accuracy": 0.8840579710144928
+    },
+    {
+      "seed": 1,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 949,
+      "n_test_stars": 235,
+      "accuracy": 0.8731884057971014,
+      "macro_f1": 0.8536830558502385,
+      "masked_stellar_accuracy": 0.8405797101449275
+    },
+    {
+      "seed": 1,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8442028985507246,
+      "macro_f1": 0.822222465601396,
+      "masked_stellar_accuracy": 0.8405797101449275
+    },
+    {
+      "seed": 1,
+      "n_train": 1105,
+      "n_test": 275,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8290909090909091,
+      "macro_f1": 0.801981124322821,
+      "masked_stellar_accuracy": 0.8254545454545454
+    },
+    {
+      "seed": 2,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.855072463768116,
+      "macro_f1": 0.8274431057563588,
+      "masked_stellar_accuracy": 0.8442028985507246
+    },
+    {
+      "seed": 2,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8442028985507246,
+      "macro_f1": 0.8234867817274288,
+      "masked_stellar_accuracy": 0.8297101449275363
+    },
+    {
+      "seed": 2,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8659420289855072,
+      "macro_f1": 0.8541613984317161,
+      "masked_stellar_accuracy": 0.8659420289855072
+    },
+    {
+      "seed": 2,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.8042475028776398,
+      "masked_stellar_accuracy": 0.8442028985507246
+    },
+    {
+      "seed": 2,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 950,
+      "n_test_stars": 234,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.8467932199397573,
+      "masked_stellar_accuracy": 0.8586956521739131
+    },
+    {
+      "seed": 3,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8586956521739131,
+      "macro_f1": 0.8315306060789172,
+      "masked_stellar_accuracy": 0.8478260869565217
+    },
+    {
+      "seed": 3,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8405797101449275,
+      "macro_f1": 0.8182025530662546,
+      "masked_stellar_accuracy": 0.8333333333333334
+    },
+    {
+      "seed": 3,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8768115942028986,
+      "macro_f1": 0.866179090482888,
+      "masked_stellar_accuracy": 0.8623188405797102
+    },
+    {
+      "seed": 3,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.8375215259059599,
+      "masked_stellar_accuracy": 0.8478260869565217
+    },
+    {
+      "seed": 3,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 953,
+      "n_test_stars": 231,
+      "accuracy": 0.8514492753623188,
+      "macro_f1": 0.8346623643406703,
+      "masked_stellar_accuracy": 0.8442028985507246
+    },
+    {
+      "seed": 4,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8442028985507246,
+      "macro_f1": 0.826381409648342,
+      "masked_stellar_accuracy": 0.822463768115942
+    },
+    {
+      "seed": 4,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8659420289855072,
+      "macro_f1": 0.8427149503098871,
+      "masked_stellar_accuracy": 0.8659420289855072
+    },
+    {
+      "seed": 4,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.8403961566888395,
+      "masked_stellar_accuracy": 0.8623188405797102
+    },
+    {
+      "seed": 4,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8586956521739131,
+      "macro_f1": 0.8373192288346605,
+      "masked_stellar_accuracy": 0.8442028985507246
+    },
+    {
+      "seed": 4,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8840579710144928,
+      "macro_f1": 0.8688884161586877,
+      "masked_stellar_accuracy": 0.8731884057971014
+    },
+    {
+      "seed": 5,
+      "n_train": 1103,
+      "n_test": 277,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8375451263537906,
+      "macro_f1": 0.8115797010812917,
+      "masked_stellar_accuracy": 0.8267148014440433
+    },
+    {
+      "seed": 5,
+      "n_train": 1105,
+      "n_test": 275,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8545454545454545,
+      "macro_f1": 0.8522778730703259,
+      "masked_stellar_accuracy": 0.850909090909091
+    },
+    {
+      "seed": 5,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8876811594202898,
+      "macro_f1": 0.8592153879591393,
+      "masked_stellar_accuracy": 0.8731884057971014
+    },
+    {
+      "seed": 5,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8695652173913043,
+      "macro_f1": 0.8517855555978723,
+      "masked_stellar_accuracy": 0.8623188405797102
+    },
+    {
+      "seed": 5,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8478260869565217,
+      "macro_f1": 0.832996557655318,
+      "masked_stellar_accuracy": 0.8478260869565217
+    },
+    {
+      "seed": 6,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8442028985507246,
+      "macro_f1": 0.8324303712516397,
+      "masked_stellar_accuracy": 0.8405797101449275
+    },
+    {
+      "seed": 6,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.8469760175670208,
+      "masked_stellar_accuracy": 0.8478260869565217
+    },
+    {
+      "seed": 6,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8840579710144928,
+      "macro_f1": 0.8614356495286287,
+      "masked_stellar_accuracy": 0.8586956521739131
+    },
+    {
+      "seed": 6,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.822463768115942,
+      "macro_f1": 0.796458353456325,
+      "masked_stellar_accuracy": 0.8260869565217391
+    },
+    {
+      "seed": 6,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8659420289855072,
+      "macro_f1": 0.8428893122408686,
+      "masked_stellar_accuracy": 0.8659420289855072
+    },
+    {
+      "seed": 7,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8731884057971014,
+      "macro_f1": 0.8556884277958168,
+      "masked_stellar_accuracy": 0.8623188405797102
+    },
+    {
+      "seed": 7,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 949,
+      "n_test_stars": 235,
+      "accuracy": 0.855072463768116,
+      "macro_f1": 0.8392165381412694,
+      "masked_stellar_accuracy": 0.8405797101449275
+    },
+    {
+      "seed": 7,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.855072463768116,
+      "macro_f1": 0.8238321249393307,
+      "masked_stellar_accuracy": 0.8586956521739131
+    },
+    {
+      "seed": 7,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8369565217391305,
+      "macro_f1": 0.8134924253939303,
+      "masked_stellar_accuracy": 0.8369565217391305
+    },
+    {
+      "seed": 7,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8731884057971014,
+      "macro_f1": 0.8630548365449142,
+      "masked_stellar_accuracy": 0.8623188405797102
+    },
+    {
+      "seed": 8,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 944,
+      "n_test_stars": 240,
+      "accuracy": 0.8260869565217391,
+      "macro_f1": 0.7976121714835805,
+      "masked_stellar_accuracy": 0.8079710144927537
+    },
+    {
+      "seed": 8,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8731884057971014,
+      "macro_f1": 0.8588458575267301,
+      "masked_stellar_accuracy": 0.8514492753623188
+    },
+    {
+      "seed": 8,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 950,
+      "n_test_stars": 234,
+      "accuracy": 0.8876811594202898,
+      "macro_f1": 0.8734378366731308,
+      "masked_stellar_accuracy": 0.8695652173913043
+    },
+    {
+      "seed": 8,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8297101449275363,
+      "macro_f1": 0.8081866207292564,
+      "masked_stellar_accuracy": 0.8333333333333334
+    },
+    {
+      "seed": 8,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 947,
+      "n_test_stars": 237,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.846807408433222,
+      "masked_stellar_accuracy": 0.8695652173913043
+    },
+    {
+      "seed": 9,
+      "n_train": 1103,
+      "n_test": 277,
+      "n_train_stars": 945,
+      "n_test_stars": 239,
+      "accuracy": 0.8664259927797834,
+      "macro_f1": 0.8434876459544393,
+      "masked_stellar_accuracy": 0.855595667870036
+    },
+    {
+      "seed": 9,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.8260869565217391,
+      "macro_f1": 0.8078738512949039,
+      "masked_stellar_accuracy": 0.7971014492753623
+    },
+    {
+      "seed": 9,
+      "n_train": 1105,
+      "n_test": 275,
+      "n_train_stars": 948,
+      "n_test_stars": 236,
+      "accuracy": 0.8763636363636363,
+      "macro_f1": 0.8619574293629477,
+      "masked_stellar_accuracy": 0.8618181818181818
+    },
+    {
+      "seed": 9,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 951,
+      "n_test_stars": 233,
+      "accuracy": 0.8623188405797102,
+      "macro_f1": 0.8446661693503144,
+      "masked_stellar_accuracy": 0.8695652173913043
+    },
+    {
+      "seed": 9,
+      "n_train": 1104,
+      "n_test": 276,
+      "n_train_stars": 946,
+      "n_test_stars": 238,
+      "accuracy": 0.855072463768116,
+      "macro_f1": 0.8292462508075693,
+      "masked_stellar_accuracy": 0.8369565217391305
+    }
+  ],
+  "pooled_oof": {
+    "accuracy": 0.8572463768115942,
+    "macro_f1": 0.8378740511902558,
+    "multiclass_brier": 0.1989546396445388,
+    "confusion_matrix": [
+      [
+        492,
+        39,
+        7
+      ],
+      [
+        53,
+        526,
+        46
+      ],
+      [
+        4,
+        48,
+        165
+      ]
+    ],
+    "star_bootstrap": {
+      "accuracy_ci95": [
+        0.8371236534556542,
+        0.8757143883415435
+      ],
+      "macro_f1_ci95": [
+        0.8147372071402161,
+        0.8585928836076182
+      ],
+      "resamples": 2000,
+      "seed": 0
+    },
+    "planet_vs_rest_metrics": {
+      "accuracy": 0.927536231884058,
+      "roc_auc": 0.9800528039982692,
+      "brier": 0.05205104193528787,
+      "pr_auc": 0.9663562384001139,
+      "ece_10": 0.012853354975893447,
+      "grade_band_false_positive_rates": {
+        "F": {
+          "n": 774,
+          "n_false_positive": 755,
+          "false_positive_rate": 0.975452196382429
+        },
+        "D": {
+          "n": 68,
+          "n_false_positive": 37,
+          "false_positive_rate": 0.5441176470588235
+        },
+        "C": {
+          "n": 69,
+          "n_false_positive": 25,
+          "false_positive_rate": 0.36231884057971014
+        },
+        "B": {
+          "n": 99,
+          "n_false_positive": 15,
+          "false_positive_rate": 0.15151515151515152
+        },
+        "A": {
+          "n": 370,
+          "n_false_positive": 10,
+          "false_positive_rate": 0.02702702702702703
+        }
+      }
+    }
+  },
+  "duration_protocol": "Mean out-of-fold probabilities from seeds 0\u20134; historical bin boundaries; Wilson intervals over KOIs",
+  "duration_overall_accuracy": 0.8601449275362318,
+  "by_duration": [
+    {
+      "duration_bin": "< 2 h",
+      "n": 220,
+      "n_correct": 184,
+      "accuracy": 0.8363636363636363,
+      "accuracy_ci95": [
+        0.782,
+        0.879
+      ],
+      "n_true_planets": 81,
+      "n_correct_planets": 67,
+      "planet_recall": 0.8271604938271605,
+      "planet_recall_ci95": [
+        0.731,
+        0.894
+      ],
+      "class_counts": {
+        "Planet Transit": 81,
+        "Eclipsing Binary": 108,
+        "Not Transit-Like": 31
+      }
+    },
+    {
+      "duration_bin": "2-4 h",
+      "n": 497,
+      "n_correct": 432,
+      "accuracy": 0.869215291750503,
+      "accuracy_ci95": [
+        0.837,
+        0.896
+      ],
+      "n_true_planets": 222,
+      "n_correct_planets": 202,
+      "planet_recall": 0.9099099099099099,
+      "planet_recall_ci95": [
+        0.865,
+        0.941
+      ],
+      "class_counts": {
+        "Planet Transit": 222,
+        "Eclipsing Binary": 232,
+        "Not Transit-Like": 43
+      }
+    },
+    {
+      "duration_bin": "> 4 h",
+      "n": 663,
+      "n_correct": 571,
+      "accuracy": 0.861236802413273,
+      "accuracy_ci95": [
+        0.833,
+        0.885
+      ],
+      "n_true_planets": 235,
+      "n_correct_planets": 225,
+      "planet_recall": 0.9574468085106383,
+      "planet_recall_ci95": [
+        0.923,
+        0.977
+      ],
+      "class_counts": {
+        "Planet Transit": 235,
+        "Eclipsing Binary": 285,
+        "Not Transit-Like": 143
+      }
+    }
+  ],
+  "historical_comparison": {
+    "n_kois": 205,
+    "n_stars": 169,
+    "model_version": "lightcurve-vetter-gbm-1.1.0",
+    "cv_accuracy_mean": 0.8292241579558651,
+    "cv_accuracy_std": 0.056395284873418564,
+    "cv_macro_f1_mean": 0.8071711997533086,
+    "duration_overall_accuracy": 0.844,
+    "by_duration": [
+      {
+        "duration_bin": "< 2 h",
+        "n": 18,
+        "accuracy": 0.778,
+        "accuracy_ci95": [
+          0.548,
+          0.91
+        ],
+        "n_true_planets": 10,
+        "planet_recall": 0.9,
+        "planet_recall_ci95": [
+          0.596,
+          0.982
+        ],
+        "class_counts": {
+          "Planet Transit": 10,
+          "Eclipsing Binary": 7,
+          "Not Transit-Like": 1
+        }
+      },
+      {
+        "duration_bin": "2-4 h",
+        "n": 100,
+        "accuracy": 0.91,
+        "accuracy_ci95": [
+          0.838,
+          0.952
+        ],
+        "n_true_planets": 57,
+        "planet_recall": 0.965,
+        "planet_recall_ci95": [
+          0.881,
+          0.99
+        ],
+        "class_counts": {
+          "Planet Transit": 57,
+          "Eclipsing Binary": 34,
+          "Not Transit-Like": 9
+        }
+      },
+      {
+        "duration_bin": "> 4 h",
+        "n": 87,
+        "accuracy": 0.782,
+        "accuracy_ci95": [
+          0.684,
+          0.855
+        ],
+        "n_true_planets": 33,
+        "planet_recall": 0.788,
+        "planet_recall_ci95": [
+          0.622,
+          0.893
+        ],
+        "class_counts": {
+          "Planet Transit": 33,
+          "Eclipsing Binary": 25,
+          "Not Transit-Like": 29
+        }
+      }
+    ],
+    "accuracy_point_difference": 0.028455986448467252,
+    "macro_f1_point_difference": 0.030991707885698494,
+    "comparison_type": "Different Kepler cohorts; no paired old-vs-new effect estimate"
+  },
+  "cnn_gate": {
+    "n_labelled_stars": 1184,
+    "approximate_minimum": 3000,
+    "tried": false
+  },
+  "caveats": [
+    "The old training KICs and its study table are unavailable for a matched holdout comparison.",
+    "The larger cohort differs in selection and class proportions and has no cross-matched photometry.",
+    "Wilson intervals treat KOI outcomes within each bin as independent; some KOIs share a KIC.",
+    "The historical duration bins put exactly 4 h in the last bin for compatibility; no new KOI is exactly 4 h.",
+    "This measures Kepler long-cadence label prediction. TESS transfer is a later ticket."
+  ],
+  "trained_at": "2026-12-11T02:30:17.701197+00:00",
+  "artifact_sha256": "f4f2d7ce265461a5a2dc259b6e7a43695bf54ee0685fe59d99f5348e2f981354",
+  "production_action": "Keep the shipped vetter in place; v2 remains a Kepler-trained candidate."
+}
