@@ -181,7 +181,7 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 | # | Status | Date | By | Report file |
 |---|---|---|---|---|
 | 01 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/benchmark_report.json` |
-| 02 | open | | | |
+| 02 | resolved | 2026-12-11 | Codex | — |
 | 03 | open | | | |
 | 04 | open | | | |
 | 05 | open | | | |
@@ -198,3 +198,4 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 
 - 2026-12-10: plan written. Nothing started.
 - 2026-12-11: Ticket 01 froze the splits and reproduced both grouped baselines and all three time-forward targets. The shuffled-label check and 11 offline tests passed on Python 3.13.
+- 2026-12-11: Ticket 02 implemented the Gaia neighbour features. Nine new offline tests passed, and an in-memory check processed all 512 cached fields.

@@ -1,6 +1,6 @@
 # 02 Contamination features from the cached Gaia neighbours
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: 01
 Gate: none
@@ -34,7 +34,18 @@ Tests cover: no neighbours, one equal-brightness neighbour (ratio 1.0), a faint 
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+Implemented the pure feature function and separate local JSON loader in
+[`contamination.py`](../../../backend/app/ml/vet/contamination.py).
+It uses inclusive 21, 42 and 63 arcsec radii and a strict G < 19 neighbour
+cutoff. An unmatched target retains position-based counts and nearest
+separation, while target-relative magnitude features are NaN.
+
+All nine hand-made-payload tests and all 11 Ticket 01 tests passed on Python 3.13.
+A read-only check processed all 512 cached fields and checked the per-radius
+counts and flux ratios. The cache had 491 matched targets and 21 unmatched
+targets. It also contained 1,396 rows at G ≥ 19 across 44 fields, which the
+feature function excludes. No cache files were written and no model was fitted
+on these features. This ticket required no experiment report.
 
 ## Comments
 
