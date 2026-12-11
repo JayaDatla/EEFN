@@ -32,3 +32,26 @@ Coverage report shows at least 95% of the labelled stars with a neighbour file; 
 
 ## Comments
 
+- 2026-12-11 preflight (local files only). The labelled CSV contains 2,667 rows
+  across 2,524 distinct TIC IDs. The live cache has 512 neighbour files, of
+  which 402 overlap the labelled set (15.93% coverage). There are no supplemental
+  files, leaving 2,122 stars missing. The 95% file coverage target requires
+  at least 1,996 additional files.
+- A full pass would make 2,122 initial TAP queries, plus retries. At the ticket's
+  25 KB per field, the estimate is 53.05 MB. Existing neighbour JSON averages
+  25.7 KB across all live fields and 26.8 KB across the labelled overlap, which
+  projects to about 55–57 MB of saved JSON at the current search size. If a
+  180 arcsec query retains the entire margin, uniform source density would
+  put the cache-based projection at roughly 79–82 MB. Actual TAP response
+  bytes and final file sizes depend on the archive format and field density.
+  At the ticket's historical 10 seconds per query, idealized wall time is
+  88 minutes with four workers or 118 minutes with three, before pauses and retries.
+- All missing stars have TOI coordinates. Two lack a Gaia ID in the CSV. The
+  other 2,120 IDs are written in scientific notation. Among 387 overlapping
+  fields with both a CSV ID and a cached target ID, only seven agree exactly
+  after decimal expansion. The cache uses positional matches, so disagreements
+  alone do not establish misidentification. Some values agree only after
+  binary-float rounding, which does not establish exact Gaia identity. An
+  authoritative integer ID source is needed for the exact-match step.
+- Download approval is pending. No requests were made to Gaia.
+
