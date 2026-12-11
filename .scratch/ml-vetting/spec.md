@@ -189,7 +189,7 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 | 07 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/tess_lc_coverage.json` |
 | 08 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/lc_branch_tess_report.json` |
 | 09 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/fusion_report.json` |
-| 10 | open | | | |
+| 10 | resolved | 2026-12-11 | Codex | `backend/app/ml/vet/calibration_report.json` |
 | 11 | open | | | |
 | 12 | human only | | | |
 | 13 | blocked until about 2027-04 | | | |
@@ -206,3 +206,4 @@ still proceeds on branch A and C. If a ticket's gate is not met, mark it `blocke
 - 2026-12-11: Ticket 07 verified 2,289 TESS sectors and covered 2,390 of 2,667 labelled TOIs. The coverage report records the shortfall by label and year.
 - 2026-12-11: Ticket 08 completed the three Branch A evaluations and a separate native-cadence comparison. Branch A alone trailed the matched TOI-only baseline overall and under two hours.
 - 2026-12-11: Ticket 09 completed nested fusion and ablations. A+B fell below TOI-only and the full stack fell below the catalog reference at each forward cutoff.
+- 2026-12-11: Ticket 10 completed held-out calibration and abstention. Sigmoid passed for A+B. Both full-stack calibrators missed the forward gate.

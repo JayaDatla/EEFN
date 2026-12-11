@@ -167,3 +167,45 @@ stack. Outer test TICs stay outside both fits. Intervals on the absolute
 metrics resample the covered test TICs. These remain retrospective archive
 comparisons on the subset with usable light curves.
 [Fusion report](../../backend/app/ml/vet/fusion_report.json)
+
+## Ticket 10 — Calibration and abstention
+
+Sigmoid met the forward calibration gate for A+B. Neither method met it
+for A+B+C. In the 2020 full-stack test, sigmoid lowered Brier from 0.1971
+to 0.1963 and increased ECE from 0.0656 to 0.0677. Isotonic worsened both
+metrics for both stacks at that cutoff. Retain raw scores as the full-stack
+reference. The experimental deployment recommendation from Ticket 09 stands.
+
+| Protocol | Stack | Raw Brier / ECE | Isotonic Brier / ECE | Sigmoid Brier / ECE |
+|---|---|---:|---:|---:|
+| Grouped | A+B | 0.1442 / 0.0341 | 0.1439 / 0.0176 | 0.1435 / 0.0258 |
+| Grouped | A+B+C | 0.0959 / 0.0271 | 0.0956 / 0.0074 | 0.0953 / 0.0141 |
+| 2020 | A+B | 0.2359 / 0.0977 | 0.2437 / 0.1022 | 0.2304 / 0.0744 |
+| 2020 | A+B+C | 0.1971 / 0.0656 | 0.2056 / 0.0896 | 0.1964 / 0.0677 |
+| 2021 | A+B | 0.2693 / 0.2599 | 0.2355 / 0.1727 | 0.2227 / 0.1552 |
+| 2021 | A+B+C | 0.1882 / 0.1881 | 0.1595 / 0.0946 | 0.1562 / 0.0894 |
+| 2022 | A+B | 0.3013 / 0.3048 | 0.2173 / 0.1246 | 0.1971 / 0.1134 |
+| 2022 | A+B+C | 0.2319 / 0.2450 | 0.1650 / 0.0654 | 0.1560 / 0.0471 |
+
+Each entry below gives the share abstained and the accuracy among answered
+cases. Bands are fixed before evaluation. An abstention band can lower
+answered accuracy on some cohorts, including A+B on the 2022 split at
+0.35–0.65.
+
+| Protocol | Score | No band | 0.40–0.60 | 0.35–0.65 | 0.25–0.75 |
+|---|---|---:|---:|---:|---:|
+| Grouped | A+B sigmoid | 0.0% / 78.8% | 15.5% / 83.2% | 22.4% / 85.6% | 37.7% / 89.3% |
+| Grouped | A+B+C raw | 0.0% / 86.7% | 8.6% / 89.8% | 11.9% / 90.9% | 22.1% / 93.5% |
+| 2020 | A+B sigmoid | 0.0% / 62.1% | 21.1% / 64.3% | 33.8% / 67.3% | 68.0% / 77.8% |
+| 2020 | A+B+C raw | 0.0% / 69.9% | 19.4% / 73.7% | 29.9% / 75.9% | 50.5% / 80.0% |
+| 2021 | A+B sigmoid | 0.0% / 69.0% | 15.1% / 71.0% | 21.3% / 71.3% | 35.9% / 73.6% |
+| 2021 | A+B+C raw | 0.0% / 75.6% | 11.0% / 74.4% | 17.4% / 76.1% | 32.8% / 79.4% |
+| 2022 | A+B sigmoid | 0.0% / 75.3% | 19.3% / 74.4% | 30.7% / 73.1% | 46.0% / 81.5% |
+| 2022 | A+B+C raw | 0.0% / 68.0% | 11.3% / 69.2% | 16.7% / 70.4% | 36.7% / 71.6% |
+
+The matched raw control uses the same stack as each calibrator. The stack
+fits without the calibration TICs. Calibration then uses their held-out
+predictions, with a training-side holdout from the latest TOI dates on
+forward tests. Counts, 10-bin reliability data, all three score variants
+and A–F grade-band false-positive fractions are in the report.
+[Calibration report](../../backend/app/ml/vet/calibration_report.json)
