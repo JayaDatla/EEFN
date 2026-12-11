@@ -1,6 +1,6 @@
 # 01 Benchmark harness and frozen splits
 
-Status: open
+Status: resolved
 Type: task
 Blocked by: none
 Gate: none
@@ -30,7 +30,29 @@ reproduces the published baselines. Nothing else in the plan is trustworthy with
 
 ## Answer
 
-(Fill in when resolved: what you did, the report file paths, the numbers pasted from the report, anything surprising. Then set `Status: resolved` above and update the table in spec.md section 6.)
+Frozen folds and time-forward splits for 2,667 labelled TOIs across 2,524 stars.
+The harness checks the dataset and split hashes before training and uses the existing
+LightGBM settings without any hyperparameter search. The runnable harness is
+[`benchmark.py`](../../../backend/validation/ml/benchmark.py). The committed artifacts are
+[`splits.json`](../../../backend/app/ml/vet/splits.json) and
+[`benchmark_report.json`](../../../backend/app/ml/vet/benchmark_report.json).
+
+| Protocol | Full catalog ROC-AUC | TOI-only ROC-AUC | Paired 95% CI for delta |
+|---|---:|---:|---:|
+| Star-grouped 5-fold, seeds 0–9 | 0.925501 | 0.918730 | [+0.001183, +0.012734] |
+| Time-forward through 2020-12-31 | 0.843851 | 0.844552 | [-0.015161, +0.014149] |
+| Time-forward through 2021-12-31 | 0.868843 | 0.873321 | [-0.024797, +0.016443] |
+| Time-forward through 2022-12-31 | 0.875155 | 0.888623 | [-0.044903, +0.017187] |
+
+All baseline tolerances passed. The cross-catalog gain in grouped evaluation was
++0.006771 AUC. Each time-forward interval spans zero. The shuffled-label AUC was
+0.497115. All 11 offline benchmark tests passed on Python 3.13.17 with the pinned
+benchmark dependencies. This ticket used CPU LightGBM.
+
+The SHA-256 of the split protocol payload is
+`6f8e26a3963c1c1013bd0670c63dd2b235bd52362d6fa53876a31027f2271af3`.
+The report also records the normalized file hashes, the source checkout and the
+benchmark script hash.
 
 ## Comments
 
